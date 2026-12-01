@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-11-30T15:33:13.442Z",
+ "updated": "2026-12-01T15:33:57.091Z",
  "editions": [
+  {
+   "date": "2026-12-01",
+   "file": "days/2026-12-01.json",
+   "headline": "Rhysida affiliate ran intrusions via AI coding agent",
+   "counts": {
+    "tldr": 5,
+    "it": 0,
+    "devops": 1,
+    "infosec": 10
+   },
+   "total": 16,
+   "pages": 7,
+   "hash": "9596efafd2df"
+  },
   {
    "date": "2026-11-30",
    "file": "days/2026-11-30.json",
