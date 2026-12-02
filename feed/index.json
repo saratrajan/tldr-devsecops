@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-01T15:33:57.091Z",
+ "updated": "2026-12-02T15:34:09.075Z",
  "editions": [
+  {
+   "date": "2026-12-02",
+   "file": "days/2026-12-02.json",
+   "headline": "pCloud Pass breach and Docker Hub leak of 8,349 secrets",
+   "counts": {
+    "tldr": 4,
+    "it": 1,
+    "devops": 6,
+    "infosec": 11
+   },
+   "total": 22,
+   "pages": 8,
+   "hash": "9ed74ae74434"
+  },
   {
    "date": "2026-12-01",
    "file": "days/2026-12-01.json",
