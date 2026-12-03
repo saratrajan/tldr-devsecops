@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-02T15:34:09.075Z",
+ "updated": "2026-12-03T15:34:29.582Z",
  "editions": [
+  {
+   "date": "2026-12-03",
+   "file": "days/2026-12-03.json",
+   "headline": "Vite and WP Rocket critical flaws under active attack",
+   "counts": {
+    "tldr": 5,
+    "it": 6,
+    "devops": 5,
+    "infosec": 12
+   },
+   "total": 28,
+   "pages": 9,
+   "hash": "661b67069d38"
+  },
   {
    "date": "2026-12-02",
    "file": "days/2026-12-02.json",
