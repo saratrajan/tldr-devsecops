@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-03T15:34:29.582Z",
+ "updated": "2026-12-04T15:33:42.465Z",
  "editions": [
+  {
+   "date": "2026-12-04",
+   "file": "days/2026-12-04.json",
+   "headline": "AI agents steal 737,793 cards from 26 payment platforms",
+   "counts": {
+    "tldr": 4,
+    "it": 6,
+    "devops": 6,
+    "infosec": 10
+   },
+   "total": 26,
+   "pages": 9,
+   "hash": "4be9bedfeb4c"
+  },
   {
    "date": "2026-12-03",
    "file": "days/2026-12-03.json",
