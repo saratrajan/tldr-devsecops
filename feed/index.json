@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-04T15:33:42.465Z",
+ "updated": "2026-12-07T15:33:23.309Z",
  "editions": [
+  {
+   "date": "2026-12-07",
+   "file": "days/2026-12-07.json",
+   "headline": "Attackers hit PHP2Shell four days before advisory",
+   "counts": {
+    "tldr": 19,
+    "it": 1,
+    "devops": 0,
+    "infosec": 1
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "3a6e9ea1ee1b"
+  },
   {
    "date": "2026-12-04",
    "file": "days/2026-12-04.json",
