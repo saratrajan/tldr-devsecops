@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-07T15:33:23.309Z",
+ "updated": "2026-12-08T15:33:16.858Z",
  "editions": [
+  {
+   "date": "2026-12-08",
+   "file": "days/2026-12-08.json",
+   "headline": "Exchange OWA zero-day exploited, no patch",
+   "counts": {
+    "tldr": 8,
+    "it": 6,
+    "devops": 0,
+    "infosec": 7
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "5cdc6f09d8cd"
+  },
   {
    "date": "2026-12-07",
    "file": "days/2026-12-07.json",
