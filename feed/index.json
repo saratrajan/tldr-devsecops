@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-08T15:33:16.858Z",
+ "updated": "2026-12-09T15:33:29.594Z",
  "editions": [
+  {
+   "date": "2026-12-09",
+   "file": "days/2026-12-09.json",
+   "headline": "DoorDash breach leaks 273M customers",
+   "counts": {
+    "tldr": 8,
+    "it": 1,
+    "devops": 6,
+    "infosec": 7
+   },
+   "total": 22,
+   "pages": 9,
+   "hash": "f9092e294615"
+  },
   {
    "date": "2026-12-08",
    "file": "days/2026-12-08.json",
