@@ -1,0 +1,27 @@
+HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for October. Ten stories in four minutes.
+HOST_B: We start with a critical flaw. On October fifteenth, GitLab patched a C V S S ten bug. It is an integer overflow in regex validation for C I C D configurations.
+HOST_A: Under certain conditions, an unauthenticated user could run arbitrary code on a GitLab server. By October twenty fifth, patches covered twelve issues, and some single node installs could need downtime for database migrations.
+HOST_B: Story two. Attackers compromised LiteLLM's release process and published a poisoned version on PyPI and Docker.
+HOST_A: It carried an infostealer and a remote access trojan that ran when Python started. It collected browser, AWS, Google Cloud, Azure, LLM API, S S H and shell history secrets, and sent them to an attacker domain.
+HOST_B: PyPI and Docker removed the package. Anyone who ran it needed to rotate credentials.
+HOST_A: Story three. GitHub reported that it is replacing repository wide write serialization with per reference quorums, to overcome cross region latency during its Azure migration.
+HOST_B: Internal tests showed three to four times higher throughput for writes to different references. An object storage backed design also lets read capacity scale on its own.
+HOST_A: Story four. Anthropic built Scion, a centralized source control system, after AI generated code pushed its monorepo to about thirty thousand merged changes a day.
+HOST_B: It migrated off git in five months. CPU and memory needs fell two hundred times, and C I checkouts dropped from minutes to seconds.
+HOST_B: Story five. GitHub Actions workflow lockfiles reached public preview. They pin actions and their transitive dependencies to reviewed commits, while workflow files keep readable tags.
+HOST_A: The preview includes a GitHub C L I extension to generate them, Dependabot support to update them, and policies that require workflows to use them.
+HOST_B: Story six. AWS Lambda Web Functions let teams deploy existing Node dot J S servers built with Express or Next dot J S, as they are.
+HOST_A: The service handles scaling and multi region distribution. Each environment serves up to one hundred twenty eight concurrent requests, and billing follows active CPU time. It launched in five regions.
+HOST_B: Story seven. Cloudflare cut its average AI code review cost from two dollars forty three to seventy seven cents.
+HOST_A: The biggest saving came from checking what actually reached the model provider on each session's first request, then ordering messages consistently so the cache hit.
+HOST_B: Its advice was to confirm reviewers find real problems at the effort level you pay for.
+HOST_A: Story eight. AWS launched Strands Box, an open source sandbox for AI agents, with operating system level containment and policies on shell, Python, network egress and M C P tools.
+HOST_B: Secrets are injected at an egress gateway, so agents never see them. Microsoft also made Execution Containers generally available on Windows for the same job.
+HOST_B: Story nine. Claude Security began rescanning connected repositories as code changes. It marks findings fixed when the fix lands, and reopens them if the issue returns.
+HOST_A: Each project has an editable threat model, and multi repo projects can catch trust boundary bugs between services. An API, webhooks and an M C P connector fit it into triage workflows.
+HOST_B: Public beta opened to Claude Enterprise customers.
+HOST_A: Story ten. Blacksmith raised sixty six million dollars in a Sequoia led Series C, reaching a one billion dollar valuation two months after its last round.
+HOST_B: Its continuous integration revenue grew seventeen fold, as coding agents generate more code to build, test and validate.
+HOST_A: More AI written code means more pipelines to run.
+HOST_B: That's our brief. Thanks for listening. I'm Michael.
+HOST_A: And I'm Alice. See you next month.
