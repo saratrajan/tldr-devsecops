@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-09T15:33:29.594Z",
+ "updated": "2026-12-10T15:33:18.767Z",
  "editions": [
+  {
+   "date": "2026-12-10",
+   "file": "days/2026-12-10.json",
+   "headline": "Synology NAS hacked one day after its patch",
+   "counts": {
+    "tldr": 14,
+    "it": 6,
+    "devops": 0,
+    "infosec": 1
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "e963db5e4e42"
+  },
   {
    "date": "2026-12-09",
    "file": "days/2026-12-09.json",
