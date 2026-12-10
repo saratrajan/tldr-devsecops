@@ -8,6 +8,7 @@
     "apk": "cap sync android && cd android && ./gradlew assembleDebug",
     "feed:publish": "node scripts/publish-feed.js",
     "feed:lint": "node scripts/lint-feed.js",
+    "feed:monthly": "node scripts/publish-monthly.js",
     "test": "node scripts/test.js",
     "feed:dedupe-report": "node scripts/dedupe-report.js"
   },
