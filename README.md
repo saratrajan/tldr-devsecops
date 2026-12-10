@@ -77,6 +77,17 @@ Regenerate the offline seed bundled in the app after any feed change: `node scri
 
 One-off repair, already run if you are reading this after the backfill commit: `node scripts/backfill-links.js` restores TLDR short links that an earlier version of the sanitizer blanked, copying them from git history. It is a dry run unless you pass `--apply`, and it fetches nothing.
 
+Monthly feed. On the last day of each month the Monthly TLDR Digest routine writes two files to `feed/months/<Mon>-<YYYY>/` (for example `Dec-2026/`): `<YYYY>-<MM>-monthly.json` (the month's 10 best stories, same shape as a day file, `date` = the month's last feed day) and `<YYYY>-<MM>-monthly.script.txt` (the Alice and Michael script for the monthly video). They are not listed in `feed/index.json` and the app does not read them. Nothing is written unless both pass the checks in `scripts/lib/monthly.js`: exactly 10 stories whose links all appear in that month's day files, script of 550 to 720 words with the fixed opening and closing lines, "Story two" to "Story ten" markers, unspaced AI/API/AWS and no time words such as "now" or weekday names.
+
+```
+node scripts/publish-monthly.js --check                 # exit 0 on the last day of the month with feed days; 4 not month end; 5 no feed days
+node scripts/publish-monthly.js m.json script.txt       # validate and write; 0 written, 1 checks failed, 2 unchanged
+bash scripts/routine-publish-monthly.sh m.json script.txt   # same, then commit "feed: monthly YYYY-MM" and push to main
+# add --month YYYY-MM to build a past month by hand (skips the month-end guard); NO_PUSH=1 commits locally only
+```
+
+The wrapper writes one word to `/tmp/tldr-monthly-result`: published, unchanged, notmonthend, nofeed or failed.
+
 The daily routine publishes with `bash scripts/routine-publish.sh edition.json`. The routine's prompt is kept outside this repository.
 
 ## Podcast: the Listen button
