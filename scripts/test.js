@@ -299,6 +299,15 @@ fs.writeFileSync(path.join(out,'podcast.json'),JSON.stringify({version:1,date,ti
     const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',us),days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/duplicate/.test(e)),r.errors.join('|'))});
   t('monthly feed: no feed days in the month is an error',()=>{
     const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',urls(10)),[],'2026-12');assert.ok(r.errors.some(e=>/no feed days/.test(e)),r.errors.join('|'))});
+  t('monthly feed: a headline with a relative time word is refused',()=>{
+    const ed=monthlyEd('2026-12-31',urls(10));ed.P[5].h='The DNS root key changes tomorrow, October 11';
+    const r=M.checkMonthlyFeed(ed,days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/page 6: headline has time word "tomorrow"/.test(e)),'errors: '+r.errors.join('|'))});
+  t('monthly feed: a TOP headline with a relative time word is refused',()=>{
+    const ed=monthlyEd('2026-12-31',urls(10));ed.TOP=[['Patch lands today',1]];
+    const r=M.checkMonthlyFeed(ed,days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/TOP 1: headline has time word "today"/.test(e)),'errors: '+r.errors.join('|'))});
+  t('monthly feed: headlines without time claims pass, and the allow-list applies',()=>{
+    const ed=monthlyEd('2026-12-31',urls(10));ed.P[8].h='Kubelet watches inodes, just not until it is an emergency';ed.P[0].h='Anthropic IPO raises $81.3B, the largest on record';
+    const r=M.checkMonthlyFeed(ed,days('2026-12-31'),'2026-12');assert.deepStrictEqual(r.errors,[])});
   t('monthly script: a good script passes and the word range is its own',()=>{
     const r=M.checkMonthlyScript(monthlyScript(),'December');assert.deepStrictEqual(r.errors,[]);assert.ok(r.stats.words>=550&&r.stats.words<=720,String(r.stats.words))});
   const bad=(over,re,month='December')=>{const r=M.checkMonthlyScript(monthlyScript(over),month);assert.ok(r.errors.some(e=>re.test(e)),`${re} not in: ${r.errors.join(' | ')}`)};
