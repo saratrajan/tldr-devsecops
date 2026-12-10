@@ -1,0 +1,25 @@
+HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for October. Ten stories in four minutes.
+HOST_B: And I'm Michael. We start with a flaw in a platform many teams run. On October fifteenth, GitLab patched a bug scored ten out of ten on the C V S S scale.
+HOST_A: It is an integer overflow in regex validation for C I C D configurations. Under certain conditions, an unauthenticated user could run code on a GitLab server.
+HOST_B: By October twenty fifth, GitLab said the patches include database migrations, so single node installs may need downtime.
+HOST_A: Story two. On October twenty seventh, Wiz reported on GHEIST. Attackers used stolen tokens from more than eight hundred fifty GitHub accounts to plant over thirteen thousand five hundred secret stealing workflows.
+HOST_B: They encode repository secrets to dodge log masking, pull the logs through GitHub's own API, then delete the runs. GitHub's approval hold blocked every public repository run, but private repositories and GitHub Enterprise Server ran the payload.
+HOST_A: Wiz advised rotating every reachable secret.
+HOST_B: Story three. On October fourteenth, GitHub Actions workflow lockfiles reached public preview. They pin actions and their transitive dependencies to reviewed commits, while workflow files keep readable tags.
+HOST_A: Dependabot updates them, and policies can require them. Wiz added a caution on October thirtieth. Pwn request attacks can work, because old pinned versions bypass the checkout protections.
+HOST_B: Story four. GitHub is replacing repository wide write serialization with per reference quorums, to beat cross region latency during its Azure migration.
+HOST_A: Internal tests showed three to four times higher throughput for writes to different references. An object storage design also lets read capacity scale independently.
+HOST_B: Story five. Anthropic reported that AI generated code pushed its monorepo to about thirty thousand merged changes a day, so it built a version control system called Scion.
+HOST_A: It moved off Git in five months. Scion uses a central server, server side commits and sparse checkouts. Processor and memory needs fell two hundred times, and C I checkouts dropped from minutes to seconds.
+HOST_B: Story six. On October tenth, operators were warned that the D N S root key would switch to K S K twenty twenty four on October eleventh.
+HOST_A: Resolvers that validate D N S S E C without the trust anchor could fail to resolve healthy websites. The same coverage said Let's Encrypt would cut certificate lifetimes to sixty four days on February tenth, twenty twenty seven.
+HOST_B: Story seven. On October twentieth, Cloudflare reported cutting its average AI code review cost from two dollars forty three to seventy seven cents.
+HOST_A: The biggest saving came from checking what reached the model provider on each session's first request, then ordering messages consistently so the cache hit.
+HOST_B: Story eight. On October nineteenth, Datadog introduced Scout one point oh, an AI model built to investigate production issues.
+HOST_A: Datadog said it matches general purpose frontier models at an estimated three to eight times lower inference cost, trained on simulations built from past incidents.
+HOST_B: Story nine. On October twelfth, a Kubernetes reliability trap was described. Kubelet image garbage collection only watches disk bytes, so workloads full of small files get no early warning before pods are evicted.
+HOST_A: The advice was to alert on inode usage above eighty percent, well before the ninety five percent eviction threshold.
+HOST_B: Story ten. On October fifteenth, AWS announced Lambda Web Functions. Existing Node servers built with Express or Next deploy as they are, with no event handler rewrite.
+HOST_A: AWS handles scaling and multi region distribution, and billing follows active processor time. It launched in five regions.
+HOST_B: That's our brief. Thanks for listening. I'm Michael.
+HOST_A: And I'm Alice. See you next month.
