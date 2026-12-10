@@ -65,7 +65,8 @@ The task must be "at par" with the existing Daily TLDR Digest scheduled task: un
 Usage: `node scripts/publish-monthly.js --check [--today YYYY-MM-DD]` and `node scripts/publish-monthly.js <monthly.json> <script.txt> [--today YYYY-MM-DD]`.
 
 - **Guard (`--check` and before any write).** "Today" is the date in America/Los_Angeles (or `--today`). Proceed only when tomorrow is day 1 of a month; else exit 4 (`notmonthend`), writing nothing.
-- **Month and files.** Month is taken from today. Folder `feed/months/<Mon>-<YYYY>/` where Mon is the English three-letter abbreviation (`Jan`..`Dec`; `May-2026`, `Jun-2026`). Files `<YYYY>-<MM>-monthly.json` and `<YYYY>-<MM>-monthly.script.txt`.
+- **Manual month override.** `--month YYYY-MM` skips the guard and builds that month (any past month, including a re-fire on the 1st). It is used only when a person fires the task by hand and names a month in the run message; the schedule never passes it. `--check --month` still confirms feed days exist.
+- **Month and files.** Month is taken from today (or `--month`). Folder `feed/months/<Mon>-<YYYY>/` where Mon is the English three-letter abbreviation (`Jan`..`Dec`; `May-2026`, `Jun-2026`). Files `<YYYY>-<MM>-monthly.json` and `<YYYY>-<MM>-monthly.script.txt`.
 - **`--check` also** confirms at least one `feed/days/<YYYY>-<MM>-*.json` exists; else exit 5 (`nofeed`).
 - **JSON validation.** Run `sanitize()` then `lint()` from `lib/edition.js` (counts and total are computed, incoming values ignored). Additionally: exactly 10 pages in `P`; `date` must be a feed day that exists in `feed/days/` and fall in the month, and is the month's last feed day; every story URL must appear on some page of some `feed/days/<month>` file (stops invented links); no URL or headline duplicated within the 10.
 - **Script validation.** `lintScript()` from `lib/podcast.js` with its word-count error replaced by the monthly range: error below 550 or above 720 words (aim 600 to 650). Plus: first line is exactly `HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for <MonthName>. Ten stories in four minutes.`; lines "Story two." through "Story ten." each present once as the start of a turn; last two lines exactly `HOST_B: That's our brief. Thanks for listening. I'm Michael.` and `HOST_A: And I'm Alice. See you next month.`; no `A I`, `A.I.`, `A P I`, `A W S`; none of the time words (now, today, tonight, this week, this month, currently, recently, yesterday, tomorrow, just, latest, so far, ongoing, still, and weekday names) except from a short allow-list in the script. Time-word hits are errors, not warnings.
@@ -80,7 +81,9 @@ The task reads every `feed/days/<YYYY>-<MM>-*.json` of the month. Each day's `P`
 - **Name:** Monthly TLDR Digest.
 - **Schedule:** `CRON_TZ=America/Los_Angeles 0 18 28-31 * *` (18:00 Pacific, days 28 to 31). Cron cannot express "last day", so the script decides. 18:00 is well after the 07:32 daily feed. (Exact minute may be jittered when created.)
 - **Environment:** same as the daily task (Default-TL;DR). No connectors needed. Permission mode as the daily task.
-- **Notification:** push on, email off (as the daily task). One push at the end of a run that did something; nothing on `notmonthend`.
+- **Notification:** same settings as the daily task (its stored settings: push on, email off, Slack off). The daily prompt also tells the session to send one push itself at the end, wrapped in routine summary tags; the monthly prompt does the same, only when it published or failed. On `notmonthend` days (about 3 of the 4 firings a month) the final reply is the one line "Not month end." and no push is sent. Whether the built-in push also fires on such a run cannot be known from the configuration alone: the dry run below checks it, and if it does, the built-in push is turned off and the prompt's own push is kept.
+- **Skills in the session:** the daily task already relies on account skills inside its unattended sessions (its prompt says "Use the create-news-design skill" and "Use caveman skill"), and the three skills named here are on the same account. The dry run below confirms they load; if one does not, the run reports failure rather than guessing the rules.
+- **Run message overrides (manual fires only):** the prompt says: if the run message contains `month: YYYY-MM`, pass `--month YYYY-MM` to every script call; if it contains `dry run`, also set `NO_PUSH=1` so the wrapper commits locally and does not push. Scheduled fires carry no message.
 - **Prompt (skeleton, written in the daily task's style):**
   - Unattended; only outputs are one push notification and a one-line final reply.
   - REPOSITORY: use `saratrajan/tldr-devsecops`, work in it or clone to `~/tldr-devsecops`. Create no branches or PRs. Do not edit or add repo files yourself; the scripts do all writing.
@@ -101,7 +104,20 @@ The task reads every `feed/days/<YYYY>-<MM>-*.json` of the month. Each day's `P`
 - Script follows the video's pronunciation rules (unspaced AI/API/AWS), not the daily Kokoro podcast's spaced style.
 - Monthly files are not in `feed/index.json` and `lint-feed.js` is left unchanged.
 - Time-word hits fail the lint (strict), with a small allow-list, because the November script needed exactly this fix after the fact.
-- Replace-on-rerun for the same month.
+- Replace-on-rerun for the same month, and a `--month` override for manual re-fires (the guard would otherwise refuse on the 1st).
+- A manual dry run (`dry run month: 2026-11`) before the first real run; validator constants hand-synced with the skills in one file.
+- I create the scheduled task myself once the code PR is merged.
+
+## Validator constants
+
+The mechanical form rules (opening line, closing lines, "Story two." to "Story ten." markers, word range, time-word list, banned initialism spellings) live in one file, `scripts/lib/monthly.js`, with a comment pointing at the skill section they mirror. They are hand-synced when the skills change. If the skills drift ahead of the script, the effect is a visible failed run and a failure push, never a bad file on `main`. The prompt tells the session the script is the authority on mechanical form and to fix its files to pass it.
+
+## Rollout order
+
+1. Code PR (scripts, tests, README, this doc) is merged to `main` by Sarat. The scheduled session clones `main`, so the task cannot work before this.
+2. Create the scheduled task live (disabled first if possible; it only fires on days 28 to 31 anyway), in the same environment as the daily task.
+3. Dry run by manual fire: run message `dry run month: 2026-11`. It must read November's feed days, produce the files, pass the script's checks, commit locally without pushing, and show whether the skills loaded and whether a push notification fired on its own. Compare the output to the hand-made November files.
+4. Leave it enabled. First real run: 2026-12-31 18:00 Pacific. Days 28 to 30 should show "Not month end."
 
 ## Left to the builder
 
