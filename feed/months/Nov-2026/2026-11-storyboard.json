@@ -1,0 +1,121 @@
+{
+  "_note": "Monthly edition, November 2026. 10 stories, LinkedIn mix (5 DevOps/platform, 1 IT, 2 AI, 2 InfoSec). Diagram stories: spec times are phrases from the script ('phrase+0.4' adds seconds), resolved by build.py. cut: how a story enters.",
+  "title": "TL;DR Monthly Digest",
+  "pill": "NOVEMBER 2026",
+  "sub": "10 stories in 4 minutes",
+  "caption": {
+    "A C V S S": "A CVSS",
+    "December second": "December 2", "November twelfth": "November 12", "the fourteenth": "the 14th", "November twenty fifth": "November 25", "g Visor": "gVisor", "one point oh": "1.0", "five hundred": "500",
+    "ten times": "10x", "ninety seven to ninety eight percent": "97 to 98%", "ninety nine percent": "99%",
+    "three sixty five": "365", "eighty percent": "80%", "thirty to forty five minutes,": "30 to 45 minutes,",
+    "two A M": "2 AM", "eighty one point three billion dollars,": "$81.3 billion,", "nine hundred eighty million": "980 million",
+    "eighty three dollars,": "$83,", "one point five trillion.": "1.5 trillion.", "one hundred eleven dollars fifty,": "$111.50,",
+    "ninety seven dollars seventeen.": "$97.17.", "C V S S ten": "CVSS 10", "C I C D": "CI/CD", "seven thousand six hundred": "7,600",
+    "conftest dot py,": "conftest.py,", "A N T.": "ANT."
+  },
+  "stories": [
+    {"kind": "cards", "cat": "CI/CD", "h": "GitHub blocks pull_request_target", "start": "We start in C I",
+     "cards": [{"at": "From December second", "k": "FROM", "t": "Dec 2", "big": 1, "circle": 1},
+               {"at": "in every public repository", "k": "SCOPE", "t": "Every public repo, on by default"},
+               {"at": "So any workflow", "k": "DO NOW", "t": "Review workflows that run on forked PRs"}]},
+    {"kind": "marker", "diagram": "nitro", "cat": "KUBERNETES", "h": "MicroVM per EKS pod", "start": "Story two",
+     "cards": [{"at": "own lightweight virtual machine", "k": "HOW", "t": "Each pod in its own microVM"},
+               {"at": "one line in the pod spec", "k": "EFFORT", "t": "One line, no image or pipeline change"},
+               {"at": "Isolated mode", "k": "MODES", "t": "Isolated or confidential"}]},
+    {"kind": "diagram", "cat": "PLATFORM · AI", "h": "Agents on warm Kubernetes pools", "start": "Story three", "cut": {"kind": "push"},
+     "cards": [],
+     "spec": {
+       "nodes": [
+         {"id": "state", "label": "Agent state", "sub": "kept apart", "icon": "db", "x": 270, "y": 640, "w": 440, "at": "separates agent state"},
+         {"id": "pool", "label": "Compute", "sub": "pre-warmed pool", "icon": "server", "x": 810, "y": 640, "w": 440, "at": "pre-warmed Kubernetes"},
+         {"id": "kagent", "label": "kagent 1.0", "sub": "GA · Agent Substrate", "icon": "gear", "x": 540, "y": 900, "w": 520, "at": "kagent one point oh"},
+         {"id": "a1", "label": "Actor", "sub": "running", "icon": "box", "x": 270, "y": 1160, "w": 440, "at": "Agents run as actors"},
+         {"id": "a2", "label": "Actor", "sub": "running", "icon": "box", "x": 810, "y": 1160, "w": 440, "at": "Agents run as actors+0.3"},
+         {"id": "req", "label": "Request", "sub": "arrives", "icon": "user", "x": 270, "y": 1385, "w": 440, "at": "When a request arrives"}
+       ],
+       "edges": [
+         {"from": "state", "to": "kagent", "at": "kagent one point oh+0.5"},
+         {"from": "pool", "to": "kagent", "at": "kagent one point oh+0.8"},
+         {"from": "kagent", "to": "a1", "at": "Agents run as actors+0.6"},
+         {"from": "kagent", "to": "a2", "at": "Agents run as actors+0.9"},
+         {"from": "req", "to": "a2", "at": "When a request arrives+0.4", "label": "wake"}
+       ],
+       "pulses": [{"edges": [4], "at": "under five hundred milliseconds", "hop": 0.8, "tone": "good", "burst": true}],
+       "marks": [
+         {"id": "a2", "at": "idle actors are suspended", "tone": "normal", "note": "idle · suspended"},
+         {"id": "a2", "at": "under five hundred milliseconds+0.6", "tone": "good", "note": "resumed < 500 ms"},
+         {"id": "pool", "at": "ten times standard", "tone": "good", "note": "10x density"}
+       ]
+     }},
+    {"kind": "cards", "cat": "CI/CD", "h": "Chainguard leaves GitHub Actions", "start": "Story four",
+     "cards": [{"at": "onto its own micro", "k": "THE MOVE", "t": "Builds on its own microVMs", "sub": "So cloud outages stop stalling releases"},
+               {"at": "Its C V E fix agents", "k": "CVE FIX AGENTS", "t": "97–98%", "big": 1, "circle": 1, "sub": "succeed each week"},
+               {"at": "Package bumps", "k": "PACKAGE BUMPS", "t": "About 99% auto-merge"}]},
+    {"kind": "diagram", "cat": "PLATFORM · AI", "h": "How Uber governs AI agents", "start": "Story five",
+     "cards": [],
+     "spec": {
+       "nodes": [
+         {"id": "agent", "label": "AI agent", "sub": "proposes an action", "icon": "user", "x": 540, "y": 620, "w": 480, "at": "Uber built a framework"},
+         {"id": "reg", "label": "Register", "sub": "before deploy", "icon": "lock", "x": 270, "y": 880, "w": 440, "at": "Registration before deployment"},
+         {"id": "run", "label": "Authorize", "sub": "at runtime", "icon": "shield", "x": 810, "y": 880, "w": 440, "at": "Behavioral authorization"},
+         {"id": "replay", "label": "Replay", "sub": "after deploy", "icon": "gear", "x": 270, "y": 1140, "w": 440, "at": "Replay after deployment"},
+         {"id": "fit", "label": "Does it fit?", "sub": "request · purpose · permissions · context", "icon": "key", "x": 540, "y": 1385, "w": 900, "at": "it checks whether"}
+       ],
+       "edges": [
+         {"from": "reg", "to": "run", "at": "Behavioral authorization+0.4"},
+         {"from": "run", "to": "replay", "at": "Replay after deployment+0.4"},
+         {"from": "agent", "to": "run", "at": "At runtime+0.2", "dashed": true, "label": "action"},
+         {"from": "run", "to": "fit", "at": "it checks whether+0.4", "via": [[810, 1240]]}
+       ],
+       "pulses": [{"edges": [2, 3], "at": "purpose, permissions", "hop": 0.9}],
+       "marks": [{"id": "run", "at": "Per-agent intents", "tone": "good", "note": "per-agent intents ✓"}]
+     }},
+    {"kind": "timeline", "cat": "RELIABILITY", "h": "The Microsoft 365 outage", "start": "Story six", "cut": {"kind": "strips"},
+     "cards": [{"at": "The Microsoft three", "k": "NOV 12 → NOV 14", "t": "Exchange, Teams, Copilot down"},
+               {"at": "The cause was", "k": "ROOT CAUSE", "t": "A Windows defect hid for months", "sub": "80%+ of N. American gateways unresponsive"},
+               {"at": "By November twenty fifth", "k": "BY NOV 25: CODE RED", "t": "Target: recover within 1 hour", "sub": "For future incidents. Load tests must mirror real traffic"}]},
+    {"kind": "cards", "cat": "AI · SRE", "h": "AI agents join incident triage", "start": "Story seven",
+     "cards": [{"at": "Domino's paired", "k": "THE SETUP", "t": "AI runbooks + New Relic MCP"},
+               {"at": "Root cause time", "k": "ROOT CAUSE TIME", "t": "30–45 → 10 min", "big": 1, "circle": 1},
+               {"at": "But watch the new failure", "k": "WATCH FOR", "t": "Up, but confidently wrong", "sub": "Monitor output quality, behavior, spend"}]},
+    {"kind": "ticker", "cat": "AI · INDUSTRY", "h": "Anthropic IPO: largest on record", "start": "Story eight",
+     "ticker": {"name": "ANTHROPIC · IPO", "exch": "NASDAQ", "sym": "ANT", "raised": 81.3, "shares": 980, "ipo": 83, "mcap": 1.5, "open": 111.5, "close": 97.17,
+                "tape": ["ANT NASDAQ", "RAISED $81.3B ▲", "980M SHARES @ $83", "MKT CAP ~$1.5T ▲", "OPEN 111.50", "CLOSE 97.17 ▼", "LARGEST IPO ON RECORD ▲"]},
+     "marks": {"shares": "nine hundred eighty million", "price": "at eighty three", "mcap": "market cap near", "ant": "as A N T", "open": "it opened at", "close": "closed at"},
+     "cards": [{"at": "raised eighty one", "k": "RAISED", "t": "$81.3B"},
+               {"at": "About nine hundred", "k": "THE SHARES", "t": "About 980M at $83", "sub": "Market cap near $1.5T"},
+               {"at": "It trades on Nasdaq", "k": "ANT · DAY ONE", "t": "$111.50 → $97.17", "sub": "Open → close"}]},
+    {"kind": "marker", "diagram": "gitlab", "cat": "SECURITY · CI/CD", "h": "CVSS 10 via GitLab CI", "start": "Story nine",
+     "cards": [{"at": "flaw in Ruby's", "k": "HOW", "t": "Crafted CI config runs code"},
+               {"at": "Attackers used it", "k": "EXPLOITED", "t": "Alpine Linux hit, on CISA's list"},
+               {"at": "patching GitLab alone", "k": "DO TODAY", "t": "Upgrade Ruby too"}]},
+    {"kind": "diagram", "cat": "SUPPLY CHAIN", "h": "PolinRider rewrites 7,600+ repos", "start": "Story ten", "cut": {"kind": "iris", "origin": [270, 480]},
+     "cards": [],
+     "spec": {
+       "nodes": [
+         {"id": "token", "label": "Stolen token", "sub": "GitHub", "icon": "key", "x": 270, "y": 640, "w": 440, "at": "used stolen GitHub tokens"},
+         {"id": "repo", "label": "7,600+ repos", "sub": "commits rewritten", "icon": "git", "x": 810, "y": 640, "w": 440, "at": "force-push malware"},
+         {"id": "loader", "label": "Loader", "sub": "conftest.py · .vscode", "icon": "bug", "x": 810, "y": 900, "w": 440, "at": "Loaders hide"},
+         {"id": "dev", "label": "Developer", "sub": "opens the folder", "icon": "user", "x": 270, "y": 900, "w": 440, "at": "Just opening the folder"},
+         {"id": "c2", "label": "C2 address", "sub": "from Ethereum txns", "icon": "cloud", "x": 270, "y": 1170, "w": 440, "at": "The command server address"},
+         {"id": "fix", "label": "Defend", "sub": "check files · rotate", "icon": "shield", "x": 810, "y": 1170, "w": 440, "at": "Check those files"}
+       ],
+       "edges": [
+         {"from": "token", "to": "repo", "at": "force-push malware+0.4", "tone": "bad"},
+         {"from": "repo", "to": "loader", "at": "Loaders hide+0.4", "tone": "bad"},
+         {"from": "dev", "to": "loader", "at": "Just opening the folder+0.5", "tone": "bad", "dashed": true, "label": "runs"},
+         {"from": "loader", "to": "c2", "at": "The command server address+0.5", "tone": "bad", "dashed": true},
+         {"from": "fix", "to": "loader", "at": "Check those files+0.5", "tone": "good", "label": "check"}
+       ],
+       "pulses": [
+         {"edges": [0], "at": "It rewrites commits", "hop": 0.9, "tone": "bad"},
+         {"edges": [1], "at": "Loaders hide+1.2", "hop": 0.9, "tone": "bad"},
+         {"edges": [3], "at": "takedowns do nothing", "hop": 0.9, "tone": "bad", "burst": true}
+       ],
+       "marks": [
+         {"id": "c2", "at": "takedowns do nothing+0.6", "tone": "bad", "note": "takedowns do nothing"},
+         {"id": "loader", "at": "rotate your GitHub tokens", "tone": "good", "note": "found · tokens rotated"}
+       ]
+     }}
+  ]
+}
