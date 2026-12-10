@@ -316,6 +316,41 @@ fs.writeFileSync(path.join(out,'podcast.json'),JSON.stringify({version:1,date,ti
     const f=M.checkMonthlyFeed(JSON.parse(fs.readFileSync(path.join(dir,'2026-11-monthly.json'),'utf8')),M.readMonthDays(realFeed,'2026-11'),'2026-11');
     assert.deepStrictEqual(f.errors,[]);
     const s=M.checkMonthlyScript(fs.readFileSync(path.join(dir,'2026-11-monthly.script.txt'),'utf8'),'November');assert.deepStrictEqual(s.errors,[])});
+  // ---- CLI
+  const decFeed=()=>{const feed=newFeed();writeDay(feed,'2026-12-30',urls(10).map((u,i)=>story(i+1,{u})));writeDay(feed,'2026-12-31',urls(10).map((u,i)=>story(i+1,{u})));return feed};
+  const files=(feed,ed,script)=>{const dir=path.join(feed,'..');const j=path.join(dir,'m.json'),x=path.join(dir,'m.txt');fs.writeFileSync(j,JSON.stringify(ed));fs.writeFileSync(x,script);return [j,x]};
+  const cli=(feed,args,env={})=>spawnSync('node',[path.join(__dirname,'publish-monthly.js'),...args],{env:{...process.env,FEED_DIR:feed,...env},encoding:'utf8'});
+  const outDir=feed=>path.join(feed,'months','Dec-2026');
+  t('publish-monthly: --check exits 4 before the last day, 0 on it, 5 with no feed days',()=>{
+    const feed=decFeed();
+    assert.strictEqual(cli(feed,['--check','--today','2026-12-30']).status,4);
+    const ok=cli(feed,['--check','--today','2026-12-31']);assert.strictEqual(ok.status,0,ok.stderr);
+    const none=cli(newFeed(),['--check','--today','2026-12-31']);assert.strictEqual(none.status,5)});
+  t('publish-monthly: a good pair is written to months/Dec-2026 and an identical re-run is unchanged',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(10)),monthlyScript());
+    const r=cli(feed,[j,x,'--today','2026-12-31']);assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.ok(/result: published/.test(r.stdout));
+    assert.deepStrictEqual(fs.readdirSync(outDir(feed)).sort(),['2026-12-monthly.json','2026-12-monthly.script.txt']);
+    const w=JSON.parse(fs.readFileSync(path.join(outDir(feed),'2026-12-monthly.json'),'utf8'));assert.strictEqual(w.total,10);assert.strictEqual(w.date,'2026-12-31');
+    const again=cli(feed,[j,x,'--today','2026-12-31']);assert.strictEqual(again.status,2);assert.ok(/result: unchanged/.test(again.stdout))});
+  t('publish-monthly: changed files replace the month',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(10)),monthlyScript());cli(feed,[j,x,'--today','2026-12-31']);
+    const us=urls(10).reverse(),[j2,x2]=files(feed,monthlyEd('2026-12-31',us),monthlyScript());
+    const r=cli(feed,[j2,x2,'--today','2026-12-31']);assert.strictEqual(r.status,0,r.stderr);
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(outDir(feed),'2026-12-monthly.json'),'utf8')).P[0].u,us[0])});
+  t('publish-monthly: a bad script writes nothing at all',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(10)),monthlyScript({closeA:"HOST_A: And I'm Alice. See you tomorrow."}));
+    const r=cli(feed,[j,x,'--today','2026-12-31']);assert.strictEqual(r.status,1);assert.ok(/last two lines/.test(r.stderr),r.stderr);assert.ok(!fs.existsSync(path.join(feed,'months')))});
+  t('publish-monthly: a bad feed file writes nothing at all',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(9)),monthlyScript());
+    const r=cli(feed,[j,x,'--today','2026-12-31']);assert.strictEqual(r.status,1);assert.ok(!fs.existsSync(path.join(feed,'months')))});
+  t('publish-monthly: before the last day nothing is written (exit 4)',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(10)),monthlyScript());
+    const r=cli(feed,[j,x,'--today','2026-12-20']);assert.strictEqual(r.status,4);assert.ok(/result: notmonthend/.test(r.stdout));assert.ok(!fs.existsSync(path.join(feed,'months')))});
+  t('publish-monthly: --month overrides the guard so a re-fire on the 1st works',()=>{
+    const feed=decFeed(),[j,x]=files(feed,monthlyEd('2026-12-31',urls(10)),monthlyScript());
+    const r=cli(feed,[j,x,'--today','2027-01-01','--month','2026-12']);assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.ok(fs.existsSync(outDir(feed)))});
+  t('publish-monthly: a bad --month or an unknown flag exits 1',()=>{
+    const feed=decFeed();assert.strictEqual(cli(feed,['--month','2026-13']).status,1);assert.strictEqual(cli(feed,['--bogus']).status,1)});
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
