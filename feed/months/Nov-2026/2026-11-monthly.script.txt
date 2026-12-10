@@ -1,0 +1,33 @@
+HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for November. Ten stories in four minutes.
+HOST_B: And I'm Michael. We start in C I. From December second, GitHub Actions blocks pull request target events by default, in every public repository.
+HOST_A: So any workflow that relies on that trigger for pull requests from forks needs a review.
+HOST_B: Story two. AWS Nitro Sandboxes give every E K S pod its own lightweight virtual machine, with hardware-enforced isolation.
+HOST_A: And it takes one line in the pod spec. No image changes. No pipeline changes.
+HOST_B: Isolated mode gives standard protection. Confidential mode adds cryptographic attestation.
+HOST_A: Story three. Google gave Agent Substrate and g Visor to the C N C F. Agent Substrate separates agent state from compute, in pre-warmed Kubernetes pools.
+HOST_B: Then kagent one point oh went G A on top of it. Agents run as actors on warm worker pools, and idle actors are suspended to free compute.
+HOST_A: When a request arrives, they resume in under five hundred milliseconds. Google claims ten times standard container density.
+HOST_B: Story four. Chainguard moved thousands of daily builds off GitHub Actions, onto its own micro V M infrastructure, so cloud outages stop stalling its release queue.
+HOST_A: Its C V E fix agents succeed ninety seven to ninety eight percent of the time each week. Package bumps auto-merge about ninety nine percent of the time.
+HOST_B: Story five. Uber built a framework to govern autonomous AI agents across their lifecycle.
+HOST_A: Three stages. Registration before deployment. Behavioral authorization at runtime. Replay after deployment.
+HOST_B: At runtime, it checks whether each proposed action fits the user's request, purpose, permissions and context. Per-agent intents worked better than generic thresholds.
+HOST_A: Story six. The Microsoft three sixty five outage. Exchange Online, Teams and Copilot went down in mid-November, from November twelfth into the fourteenth.
+HOST_B: The cause was a Windows defect that hid for months, then swamped the gateways. At peak, more than eighty percent of North American gateway servers stopped responding.
+HOST_A: Test labs missed it, because their traffic mix did not match production. By November twenty fifth, Microsoft had reportedly declared a Code Red, targeting worldwide recovery within one hour for future incidents.
+HOST_B: Good point. A load test only counts if it mirrors real traffic.
+HOST_A: Story seven. AI is moving into incident response. Domino's paired granular monitoring, AI runbooks and the New Relic M C P server for its two A M triage.
+HOST_B: Root cause time fell from thirty to forty five minutes, to about ten.
+HOST_A: But watch the new failure mode. Agents rarely go down. They stay up and answer confidently wrong. So monitor output quality, behavior and spend.
+HOST_B: Story eight. Anthropic's I P O raised eighty one point three billion dollars, the largest on record.
+HOST_A: Wow. About nine hundred eighty million shares at eighty three dollars, for a market cap near one point five trillion.
+HOST_B: It trades on Nasdaq as A N T. On day one it opened at one hundred eleven dollars fifty, and closed at ninety seven dollars seventeen.
+HOST_A: Story nine hits pipelines. A C V S S ten flaw in Ruby's Onigmo regex engine lets unauthenticated attackers run code through crafted GitLab C I C D configurations.
+HOST_B: Attackers used it against Alpine Linux in October, and C I S A added it to its known exploited list.
+HOST_A: And patching GitLab alone may not be enough for custom Ruby deployments. Upgrade Ruby itself.
+HOST_B: Story ten. North Korea's PolinRider campaign used stolen GitHub tokens to force-push malware into more than seven thousand six hundred repos.
+HOST_A: It rewrites commits developers already made. Loaders hide in build configs, conftest dot py, or V S Code auto-run tasks. Just opening the folder runs them.
+HOST_B: The command server address is read from Ethereum wallet transactions, so takedowns do nothing.
+HOST_A: Check those files, and rotate your GitHub tokens if you find anything.
+HOST_B: That's our brief. Thanks for listening. I'm Michael.
+HOST_A: And I'm Alice. See you next month.
