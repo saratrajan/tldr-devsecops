@@ -250,5 +250,73 @@ fs.writeFileSync(path.join(out,'podcast.json'),JSON.stringify({version:1,date,ti
   }
 }
 
+// ---- Monthly feed: helpers and validators
+{
+  const M=require('./lib/monthly');
+  const writeDay=(feed,date,stories)=>fs.writeFileSync(path.join(feed,'days',date+'.json'),JSON.stringify(mk(date,stories)));
+  const urls=n=>Array.from({length:n},(_,i)=>`https://example.com/a${i+1}`);
+  const art=(i,u)=>({type:'article',tag:'TLDR DevOps',art:'a'+i,big:'x'+i,kicker:'DevOps · Test',h:`Headline number ${i} about topic${i} alpha${i}`,p:'Paragraph text for the story.',s:'Second paragraph text.',u,src:'example.com',u2:'',l2:''});
+  const monthlyEd=(date,us)=>({date,source:'gmail',TOP:[['Headline number 1',1]],P:us.map((u,i)=>art(i+1,u))});
+  const days=(...dates)=>dates.map(d=>({date:d,ed:mk(d,urls(10).map((u,i)=>story(i+1,{u})))}));
+  const WORDS=['two','three','four','five','six','seven','eight','nine','ten'];
+  const base='Engineers described the change in detail and listed the affected versions along with the steps that operators should take before the end of the month';
+  const sent=n=>base.split(' ').slice(0,n).join(' ')+'.';
+  function monthlyScript(over={}){
+    const month=over.month||'December',lines=[];let h='A';const next=()=>{h=h==='A'?'B':'A';return h};
+    lines.push(over.first||`HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for ${month}. Ten stories in four minutes.`);
+    lines.push('HOST_B: '+sent(26)+' '+sent(26));h='B';
+    WORDS.forEach((w,i)=>{if(over.skip===w)return;lines.push(`HOST_${next()}: Story ${w}. ${sent(over.len||26)} ${sent(over.extra===undefined?8:over.extra)}`);lines.push(`HOST_${next()}: ${sent(over.len||26)} ${sent(over.extra===undefined?8:over.extra)}`)});
+    if(over.inject)lines.splice(5,0,`HOST_A: ${over.inject}`);
+    lines.push(over.closeB||"HOST_B: That's our brief. Thanks for listening. I'm Michael.");
+    lines.push(over.closeA||"HOST_A: And I'm Alice. See you next month.");
+    return lines.join('\n')+'\n';
+  }
+  t('monthly: isMonthEnd is true only when tomorrow is the 1st',()=>{
+    for(const d of ['2026-12-31','2026-11-30','2028-02-29','2027-02-28','2026-04-30'])assert.strictEqual(M.isMonthEnd(d),true,d);
+    for(const d of ['2026-12-30','2028-02-28','2026-11-29','2026-12-01'])assert.strictEqual(M.isMonthEnd(d),false,d)});
+  t('monthly: laDate gives the Pacific calendar date',()=>{
+    assert.strictEqual(M.laDate(new Date('2026-12-31T23:30:00-08:00')),'2026-12-31');
+    assert.strictEqual(M.laDate(new Date('2027-01-01T05:00:00Z')),'2026-12-31')});
+  t('monthly: monthInfo names the folder and files',()=>{
+    assert.deepStrictEqual(M.monthInfo('2026-05'),{ym:'2026-05',monthName:'May',dir:'May-2026',json:'2026-05-monthly.json',script:'2026-05-monthly.script.txt'});
+    const d=M.monthInfo('2026-12');assert.strictEqual(d.monthName,'December');assert.strictEqual(d.dir,'Dec-2026')});
+  t('monthly: readMonthDays returns only that month, sorted',()=>{
+    const feed=newFeed();writeDay(feed,'2026-12-02',[story(1)]);writeDay(feed,'2026-11-30',[story(2)]);writeDay(feed,'2026-12-01',[story(3)]);
+    assert.deepStrictEqual(M.readMonthDays(feed,'2026-12').map(x=>x.date),['2026-12-01','2026-12-02'])});
+  t('monthly feed: ten article pages with real links pass',()=>{
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',urls(10)),days('2026-12-30','2026-12-31'),'2026-12');assert.deepStrictEqual(r.errors,[]);assert.strictEqual(r.clean.total,10)});
+  t('monthly feed: nine pages are refused',()=>{
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',urls(9)),days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/10 pages/.test(e)),r.errors.join('|'))});
+  t('monthly feed: date must be the last feed day of the month',()=>{
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-30',urls(10)),days('2026-12-30','2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/last feed day/.test(e)),r.errors.join('|'))});
+  t('monthly feed: a weekend month end uses the last feed day',()=>{
+    const r=M.checkMonthlyFeed(monthlyEd('2027-01-29',urls(10)),days('2027-01-28','2027-01-29'),'2027-01');assert.deepStrictEqual(r.errors,[])});
+  t('monthly feed: a link that is not in the month feed days is refused',()=>{
+    const us=urls(10);us[3]='https://invented.example/x';
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',us),days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/not found in the feed days/.test(e)),r.errors.join('|'))});
+  t('monthly feed: a repeated link is refused',()=>{
+    const us=urls(10);us[4]=us[0];
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',us),days('2026-12-31'),'2026-12');assert.ok(r.errors.some(e=>/duplicate/.test(e)),r.errors.join('|'))});
+  t('monthly feed: no feed days in the month is an error',()=>{
+    const r=M.checkMonthlyFeed(monthlyEd('2026-12-31',urls(10)),[],'2026-12');assert.ok(r.errors.some(e=>/no feed days/.test(e)),r.errors.join('|'))});
+  t('monthly script: a good script passes and the word range is its own',()=>{
+    const r=M.checkMonthlyScript(monthlyScript(),'December');assert.deepStrictEqual(r.errors,[]);assert.ok(r.stats.words>=550&&r.stats.words<=720,String(r.stats.words))});
+  const bad=(over,re,month='December')=>{const r=M.checkMonthlyScript(monthlyScript(over),month);assert.ok(r.errors.some(e=>re.test(e)),`${re} not in: ${r.errors.join(' | ')}`)};
+  t('monthly script: wrong opening line is refused',()=>bad({first:"HOST_A: Hello everyone."},/first line/));
+  t('monthly script: a missing story marker is refused',()=>bad({skip:'seven'},/Story seven/));
+  t('monthly script: a wrong closing line is refused',()=>bad({closeA:"HOST_A: And I'm Alice. See you tomorrow."},/last two lines/));
+  t('monthly script: too short and too long are refused',()=>{bad({len:12,extra:0},/too short/);bad({extra:26},/too long/)});
+  t('monthly script: spaced AI and API spellings are refused',()=>{bad({inject:'The A I tool and the A P I changed.'},/unspaced/)});
+  t('monthly script: time words are refused, allow-list phrases pass',()=>{
+    bad({inject:'This week the vendor shipped a fix.'},/time word/);bad({inject:'It happened on Tuesday.'},/time word/);
+    assert.deepStrictEqual(M.checkMonthlyScript(monthlyScript({inject:'Just opening the folder runs the loader, not just on build servers.'}),'December').errors,[])});
+  t('monthly: the real November files pass both validators',()=>{
+    const realFeed=path.join(root,'feed'),dir=path.join(realFeed,'months','Nov-2026');
+    if(!fs.existsSync(path.join(dir,'2026-11-monthly.json')))return;
+    const f=M.checkMonthlyFeed(JSON.parse(fs.readFileSync(path.join(dir,'2026-11-monthly.json'),'utf8')),M.readMonthDays(realFeed,'2026-11'),'2026-11');
+    assert.deepStrictEqual(f.errors,[]);
+    const s=M.checkMonthlyScript(fs.readFileSync(path.join(dir,'2026-11-monthly.script.txt'),'utf8'),'November');assert.deepStrictEqual(s.errors,[])});
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed?1:0);
