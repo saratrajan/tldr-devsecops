@@ -11,9 +11,14 @@ const STORY_WORDS=['two','three','four','five','six','seven','eight','nine','ten
 const CLOSE_B="HOST_B: That's our brief. Thanks for listening. I'm Michael.",CLOSE_A="HOST_A: And I'm Alice. See you next month.";
 const openLine=name=>`HOST_A: Hi, I'm Alice, and this is the T L D R Monthly Digest for ${name}. Ten stories in four minutes.`;
 // Phrases that contain a time word but are not a time claim. Keep this short.
-const TIME_ALLOW=['not just','just in time','just opening'];
+const TIME_ALLOW=['not just','just in time','just opening','just not'];
 const TIME_WORDS=/\b(now|today|tonight|this week|this month|currently|recently|yesterday|tomorrow|just|latest|so far|ongoing|still|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
 const SPACED_ACRONYM=/\bA I\b|A\.I\.|\bA P I\b|\bA W S\b/;
+// First relative time word in `text` (outside the allow-list phrases), or null.
+function timeWordIn(text){
+  let s=String(text||'');TIME_ALLOW.forEach(a=>{s=s.replace(new RegExp(a,'gi'),' ')});
+  const m=s.match(TIME_WORDS);return m?m[0]:null;
+}
 
 // Today's calendar date in Pacific time, as YYYY-MM-DD.
 function laDate(now=new Date()){
@@ -60,7 +65,9 @@ function checkMonthlyFeed(ed,days,ym){
     });
     if(p.u){if(seen.has(p.u))errors.push(`page ${i+1}: duplicate link ${p.u}`);seen.add(p.u)}
     const h=(p.h||'').toLowerCase();if(h){if(heads.has(h))errors.push(`page ${i+1}: duplicate headline`);heads.add(h)}
+    const w=timeWordIn(p.h);if(w)errors.push(`page ${i+1}: headline has time word "${w}"; use a calendar date and past tense instead`);
   });
+  clean.TOP.forEach((x,i)=>{const w=timeWordIn(x[0]);if(w)errors.push(`TOP ${i+1}: headline has time word "${w}"; use a calendar date and past tense instead`)});
   return {errors,clean};
 }
 function checkMonthlyScript(text,monthName){
@@ -77,9 +84,8 @@ function checkMonthlyScript(text,monthName){
   });
   lines.forEach((l,i)=>{
     if(SPACED_ACRONYM.test(l))errors.push(`line ${i+1}: write AI, API and AWS unspaced and capitalised (not "A I", "A.I.", "A P I", "A W S")`);
-    let s=l;TIME_ALLOW.forEach(a=>{s=s.replace(new RegExp(a,'gi'),' ')});
-    const m=s.match(TIME_WORDS);
-    if(m)errors.push(`line ${i+1}: time word "${m[0]}"; use a calendar date and past tense instead`);
+    const w=timeWordIn(l);
+    if(w)errors.push(`line ${i+1}: time word "${w}"; use a calendar date and past tense instead`);
   });
   return {errors,stats:{words,turns:turns.length}};
 }
