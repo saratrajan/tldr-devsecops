@@ -351,6 +351,44 @@ fs.writeFileSync(path.join(out,'podcast.json'),JSON.stringify({version:1,date,ti
     const r=cli(feed,[j,x,'--today','2027-01-01','--month','2026-12']);assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.ok(fs.existsSync(outDir(feed)))});
   t('publish-monthly: a bad --month or an unknown flag exits 1',()=>{
     const feed=decFeed();assert.strictEqual(cli(feed,['--month','2026-13']).status,1);assert.strictEqual(cli(feed,['--bogus']).status,1)});
+  // ---- wrapper (git): temp bare origin + temp work repo holding a copy of the scripts
+  function wrapperSetup(){
+    const base=tmp(),bare=path.join(base,'origin.git'),work=path.join(base,'work');
+    spawnSync('git',['init','-q','--bare','-b','main',bare]);
+    fs.mkdirSync(path.join(work,'www','js'),{recursive:true});fs.mkdirSync(path.join(work,'feed','days'),{recursive:true});
+    fs.cpSync(path.join(root,'scripts'),path.join(work,'scripts'),{recursive:true});fs.copyFileSync(path.join(root,'www','js','shared.js'),path.join(work,'www','js','shared.js'));
+    ['2026-12-30','2026-12-31'].forEach(d=>writeDay(path.join(work,'feed'),d,urls(10).map((u,i)=>story(i+1,{u}))));
+    const g=(...a)=>spawnSync('git',['-C',work,'-c','user.name=t','-c','user.email=t@example.com',...a],{encoding:'utf8'});
+    g('init','-q','-b','main');g('add','.');g('commit','-q','-m','seed');g('remote','add','origin',bare);g('push','-q','origin','main');
+    const marker=path.join(base,'result'),o=(...a)=>spawnSync('git',['--git-dir',bare,...a],{encoding:'utf8'}).stdout.trim();
+    const run=(ed,script,extra=[],env={})=>{
+      const j=path.join(base,'m.json'),x=path.join(base,'m.txt');fs.writeFileSync(j,JSON.stringify(ed));fs.writeFileSync(x,script);
+      return spawnSync('bash',[path.join(root,'scripts','routine-publish-monthly.sh'),j,x,...extra],{encoding:'utf8',env:{...process.env,REPO_DIR:work,MONTHLY_RESULT_FILE:marker,TODAY:'2026-12-31',...env}});
+    };
+    return {work,run,o,g,mark:()=>fs.readFileSync(marker,'utf8').trim()};
+  }
+  const goodEd=monthlyEd('2026-12-31',urls(10));
+  t('monthly wrapper: publishes one commit touching only the month folder, as the bot',()=>{
+    const w=wrapperSetup(),before=w.o('rev-list','--count','main');
+    const r=w.run(goodEd,monthlyScript());assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.strictEqual(w.mark(),'published');
+    assert.strictEqual(Number(w.o('rev-list','--count','main')),Number(before)+1);
+    assert.strictEqual(w.o('log','-1','--format=%s','main'),'feed: monthly 2026-12');assert.strictEqual(w.o('log','-1','--format=%an','main'),'TLDR Feed Bot');
+    assert.deepStrictEqual(w.o('show','--name-only','--format=','main').split('\n').sort(),['feed/months/Dec-2026/2026-12-monthly.json','feed/months/Dec-2026/2026-12-monthly.script.txt'])});
+  t('monthly wrapper: an identical re-run is unchanged and adds no commit',()=>{
+    const w=wrapperSetup();w.run(goodEd,monthlyScript());const n=w.o('rev-list','--count','main');
+    const r=w.run(goodEd,monthlyScript());assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.strictEqual(w.mark(),'unchanged');assert.strictEqual(w.o('rev-list','--count','main'),n)});
+  t('monthly wrapper: NO_PUSH commits locally and leaves the origin alone',()=>{
+    const w=wrapperSetup(),before=w.o('rev-parse','main');
+    const r=w.run(goodEd,monthlyScript(),[],{NO_PUSH:'1'});assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.strictEqual(w.mark(),'published');
+    assert.strictEqual(w.o('rev-parse','main'),before);assert.strictEqual(w.g('log','-1','--format=%s').stdout.trim(),'feed: monthly 2026-12')});
+  t('monthly wrapper: a script that fails the checks pushes nothing and reports failed',()=>{
+    const w=wrapperSetup(),before=w.o('rev-parse','main');
+    const r=w.run(goodEd,monthlyScript({first:'HOST_A: Hello.'}));assert.strictEqual(r.status,1);assert.strictEqual(w.mark(),'failed');assert.strictEqual(w.o('rev-parse','main'),before)});
+  t('monthly wrapper: before the last day it reports notmonthend and exits 0',()=>{
+    const w=wrapperSetup(),before=w.o('rev-parse','main');
+    const r=w.run(goodEd,monthlyScript(),[],{TODAY:'2026-12-15'});assert.strictEqual(r.status,0,r.stdout+r.stderr);assert.strictEqual(w.mark(),'notmonthend');assert.strictEqual(w.o('rev-parse','main'),before)});
+  t('monthly wrapper: no feed days for the month reports nofeed and exits 1',()=>{
+    const w=wrapperSetup();const r=w.run(goodEd,monthlyScript(),['--month','2026-09']);assert.strictEqual(r.status,1);assert.strictEqual(w.mark(),'nofeed')});
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
