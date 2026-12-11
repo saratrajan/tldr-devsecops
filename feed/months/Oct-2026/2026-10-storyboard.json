@@ -65,8 +65,8 @@
     "nodes": [
      {
       "id": "rel",
-      "label": "Release process",
-      "sub": "compromised",
+      "label": "Release",
+      "sub": "process compromised",
       "icon": "key",
       "x": 270,
       "y": 640,
@@ -105,8 +105,8 @@
      },
      {
       "id": "c2",
-      "label": "Attacker domain",
-      "sub": "data sent out",
+      "label": "Attacker",
+      "sub": "domain · data sent out",
       "icon": "cloud",
       "x": 270,
       "y": 1170,
@@ -147,8 +147,7 @@
       "from": "steal",
       "to": "c2",
       "at": "sent them to an attacker domain+0.5",
-      "tone": "bad",
-      "dashed": true
+      "tone": "bad"
      },
      {
       "from": "fix",
@@ -190,7 +189,7 @@
   {
    "kind": "marker",
    "cat": "DEVOPS · AGENT SCALE",
-   "h": "Per-reference write quorums",
+   "h": "Write quorums",
    "start": "Story three",
    "cards": [
     {
@@ -430,7 +429,7 @@
      {
       "id": "pol",
       "label": "Policies",
-      "sub": "shell · Python · egress · MCP",
+      "sub": "shell · egress · MCP",
       "icon": "shield",
       "x": 810,
       "y": 900,
@@ -449,8 +448,8 @@
      },
      {
       "id": "win",
-      "label": "Execution Containers",
-      "sub": "Microsoft · Windows",
+      "label": "Microsoft",
+      "sub": "Execution Containers",
       "icon": "server",
       "x": 810,
       "y": 1170,
@@ -479,7 +478,6 @@
       "from": "win",
       "to": "pol",
       "at": "for the same job",
-      "dashed": true,
       "label": "same job"
      }
     ],
@@ -506,7 +504,7 @@
   {
    "kind": "marker",
    "cat": "AI SECURITY",
-   "h": "Claude Security tracks fixes",
+   "h": "Claude Security rescans",
    "start": "Story nine",
    "cut": {
     "kind": "strips"
