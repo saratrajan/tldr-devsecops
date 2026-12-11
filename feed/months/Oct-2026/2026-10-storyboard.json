@@ -1,0 +1,558 @@
+{
+ "_note": "Monthly edition, October 2026. 10 stories from the routine's 2026-10-monthly feed, in rank order. Looks: timeline (dated patch), 3 diagrams (supply chain, Actions lockfiles, agent sandbox), 2 marker, 3 cards, 1 chart race (story 7, first build of STYLE-CHART-RACE: two real numbers only). Stock ticker not used: Blacksmith is a private round, the ticker is built for an IPO with open and close prices. cut: how a story enters.",
+ "title": "TL;DR Monthly Digest",
+ "pill": "OCTOBER 2026",
+ "sub": "10 stories in 4 minutes",
+ "caption": {
+  "October fifteenth": "October 15",
+  "October twenty fifth": "October 25",
+  "C V S S ten": "CVSS 10",
+  "C I C D": "CI/CD",
+  "twelve issues": "12 issues",
+  "three to four times": "3 to 4 times",
+  "thirty thousand": "30,000",
+  "two hundred times": "200 times",
+  "one hundred twenty eight": "128",
+  "Node dot J S": "Node.js",
+  "Next dot J S": "Next.js",
+  "two dollars forty three": "$2.43",
+  "seventy seven cents.": "77 cents.",
+  "sixty six million dollars": "$66 million",
+  "one billion dollar": "$1 billion",
+  "seventeen fold,": "17-fold,"
+ },
+ "stories": [
+  {
+   "kind": "timeline",
+   "cat": "SECURITY · CI/CD",
+   "h": "GitLab patches a CVSS 10 flaw",
+   "start": "We start with a critical flaw",
+   "cards": [
+    {
+     "at": "On October fifteenth",
+     "k": "OCT 15",
+     "t": "GitLab patches a CVSS 10 bug",
+     "sub": "Regex validation in CI/CD configs"
+    },
+    {
+     "at": "Under certain conditions",
+     "k": "THE RISK",
+     "t": "Unauthenticated code execution",
+     "sub": "On the GitLab server"
+    },
+    {
+     "at": "By October twenty fifth",
+     "k": "BY OCT 25",
+     "t": "Patches cover 12 issues",
+     "sub": "Single-node installs may need downtime"
+    }
+   ]
+  },
+  {
+   "kind": "diagram",
+   "cat": "SUPPLY CHAIN",
+   "h": "LiteLLM release poisoned",
+   "start": "Story two",
+   "cut": {
+    "kind": "iris",
+    "origin": [
+     270,
+     480
+    ]
+   },
+   "cards": [],
+   "spec": {
+    "nodes": [
+     {
+      "id": "rel",
+      "label": "Release",
+      "sub": "process compromised",
+      "icon": "key",
+      "x": 270,
+      "y": 640,
+      "w": 440,
+      "at": "Attackers compromised"
+     },
+     {
+      "id": "pypi",
+      "label": "PyPI + Docker",
+      "sub": "poisoned version",
+      "icon": "box",
+      "x": 810,
+      "y": 640,
+      "w": 440,
+      "at": "published a poisoned version"
+     },
+     {
+      "id": "py",
+      "label": "Python starts",
+      "sub": "trojan runs",
+      "icon": "bug",
+      "x": 810,
+      "y": 900,
+      "w": 440,
+      "at": "that ran when Python started"
+     },
+     {
+      "id": "steal",
+      "label": "Secrets taken",
+      "sub": "cloud · SSH · LLM keys",
+      "icon": "lock",
+      "x": 270,
+      "y": 900,
+      "w": 440,
+      "at": "It collected browser"
+     },
+     {
+      "id": "c2",
+      "label": "Attacker",
+      "sub": "domain · data sent out",
+      "icon": "cloud",
+      "x": 270,
+      "y": 1170,
+      "w": 440,
+      "at": "sent them to an attacker domain"
+     },
+     {
+      "id": "fix",
+      "label": "Rotate",
+      "sub": "credentials",
+      "icon": "shield",
+      "x": 810,
+      "y": 1170,
+      "w": 440,
+      "at": "needed to rotate credentials"
+     }
+    ],
+    "edges": [
+     {
+      "from": "rel",
+      "to": "pypi",
+      "at": "published a poisoned version+0.5",
+      "tone": "bad"
+     },
+     {
+      "from": "pypi",
+      "to": "py",
+      "at": "that ran when Python started+0.5",
+      "tone": "bad"
+     },
+     {
+      "from": "py",
+      "to": "steal",
+      "at": "It collected browser+0.4",
+      "tone": "bad"
+     },
+     {
+      "from": "steal",
+      "to": "c2",
+      "at": "sent them to an attacker domain+0.5",
+      "tone": "bad"
+     },
+     {
+      "from": "fix",
+      "to": "c2",
+      "at": "needed to rotate credentials+0.5",
+      "tone": "good",
+      "label": "rotate"
+     }
+    ],
+    "pulses": [
+     {
+      "edges": [
+       2
+      ],
+      "at": "It collected browser+1.2",
+      "hop": 0.9,
+      "tone": "bad"
+     },
+     {
+      "edges": [
+       3
+      ],
+      "at": "sent them to an attacker domain+1.2",
+      "hop": 0.9,
+      "tone": "bad",
+      "burst": true
+     }
+    ],
+    "marks": [
+     {
+      "id": "pypi",
+      "at": "removed the package",
+      "tone": "good",
+      "note": "package removed"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "marker",
+   "cat": "DEVOPS · AGENT SCALE",
+   "h": "Write quorums",
+   "start": "Story three",
+   "cards": [
+    {
+     "at": "to overcome cross region latency",
+     "k": "WHY",
+     "t": "Cross-region latency in the Azure move"
+    },
+    {
+     "at": "Internal tests showed",
+     "k": "THE GAIN",
+     "t": "3 to 4x write throughput",
+     "sub": "For writes to different references"
+    },
+    {
+     "at": "An object storage backed design",
+     "k": "READS",
+     "t": "Scale on their own"
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "cat": "SOURCE CONTROL",
+   "h": "Anthropic replaces Git with Scion",
+   "start": "Story four",
+   "cut": {
+    "kind": "push"
+   },
+   "cards": [
+    {
+     "at": "after AI generated code",
+     "k": "THE TRIGGER",
+     "t": "About 30,000 merges a day"
+    },
+    {
+     "at": "It migrated off git",
+     "k": "THE MOVE",
+     "t": "Off Git in five months"
+    },
+    {
+     "at": "CPU and memory needs fell",
+     "k": "CPU + MEMORY",
+     "t": "200x lower",
+     "big": 1,
+     "circle": 1,
+     "sub": "CI checkouts: minutes to seconds"
+    }
+   ]
+  },
+  {
+   "kind": "diagram",
+   "cat": "SUPPLY CHAIN · CI/CD",
+   "h": "Actions workflow lockfiles",
+   "start": "Story five",
+   "cards": [],
+   "spec": {
+    "nodes": [
+     {
+      "id": "lock",
+      "label": "Lockfile",
+      "sub": "pins reviewed commits",
+      "icon": "lock",
+      "x": 540,
+      "y": 640,
+      "w": 520,
+      "at": "lockfiles reached public preview"
+     },
+     {
+      "id": "wf",
+      "label": "Workflow file",
+      "sub": "readable tags",
+      "icon": "code",
+      "x": 270,
+      "y": 900,
+      "w": 440,
+      "at": "while workflow files keep"
+     },
+     {
+      "id": "act",
+      "label": "Actions",
+      "sub": "+ transitive deps",
+      "icon": "box",
+      "x": 810,
+      "y": 900,
+      "w": 440,
+      "at": "They pin actions"
+     },
+     {
+      "id": "cli",
+      "label": "CLI extension",
+      "sub": "generates it",
+      "icon": "gear",
+      "x": 270,
+      "y": 1170,
+      "w": 440,
+      "at": "a GitHub C L I extension"
+     },
+     {
+      "id": "dep",
+      "label": "Dependabot",
+      "sub": "updates it",
+      "icon": "git",
+      "x": 810,
+      "y": 1170,
+      "w": 440,
+      "at": "Dependabot support"
+     }
+    ],
+    "edges": [
+     {
+      "from": "lock",
+      "to": "act",
+      "at": "They pin actions+0.5",
+      "label": "pins"
+     },
+     {
+      "from": "wf",
+      "to": "lock",
+      "at": "workflow files keep readable tags+0.3"
+     },
+     {
+      "from": "cli",
+      "to": "wf",
+      "at": "a GitHub C L I extension+0.6",
+      "label": "generate"
+     },
+     {
+      "from": "dep",
+      "to": "act",
+      "at": "Dependabot support+0.5",
+      "label": "update"
+     }
+    ],
+    "marks": [
+     {
+      "id": "lock",
+      "at": "policies that require workflows",
+      "tone": "good",
+      "note": "required by policy"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "cards",
+   "cat": "SERVERLESS",
+   "h": "Lambda runs ordinary web servers",
+   "start": "Story six",
+   "cards": [
+    {
+     "at": "deploy existing",
+     "k": "WHAT",
+     "t": "Express or Next.js, as they are"
+    },
+    {
+     "at": "Each environment serves",
+     "k": "PER ENVIRONMENT",
+     "t": "128 requests",
+     "big": 1,
+     "circle": 1,
+     "sub": "Concurrent. Billed on active CPU time"
+    },
+    {
+     "at": "It launched in five regions",
+     "k": "LAUNCH",
+     "t": "Five regions"
+    }
+   ]
+  },
+  {
+   "kind": "race",
+   "cat": "AI COST",
+   "h": "Cloudflare cuts AI review cost",
+   "start": "Story seven",
+   "cards": [
+    {
+     "at": "Cloudflare cut its average",
+     "k": "COST PER REVIEW",
+     "t": "$2.43 → $0.77",
+     "big": 1,
+     "circle": 1,
+     "sub": "Average AI code review"
+    },
+    {
+     "at": "The biggest saving came",
+     "k": "BIGGEST SAVING",
+     "t": "Cache hits on the first request",
+     "sub": "Messages ordered consistently"
+    },
+    {
+     "at": "Its advice was",
+     "k": "ITS ADVICE",
+     "t": "Check reviewers find real problems"
+    }
+   ],
+   "race": {
+    "org": "CLOUDFLARE",
+    "label": "AI CODE REVIEW",
+    "from": 2.43,
+    "to": 0.77,
+    "beforeLabel": "BEFORE",
+    "afterLabel": "AFTER"
+   },
+   "marks": {
+    "before": "from two dollars forty three",
+    "drop": "to seventy seven cents"
+   }
+  },
+  {
+   "kind": "diagram",
+   "cat": "AGENT CONTAINMENT",
+   "h": "Agent sandboxes from AWS and Microsoft",
+   "start": "Story eight",
+   "cards": [],
+   "spec": {
+    "nodes": [
+     {
+      "id": "agent",
+      "label": "AI agent",
+      "sub": "runs inside",
+      "icon": "user",
+      "x": 270,
+      "y": 640,
+      "w": 440,
+      "at": "sandbox for AI agents"
+     },
+     {
+      "id": "box",
+      "label": "Strands Box",
+      "sub": "OS-level containment",
+      "icon": "box",
+      "x": 810,
+      "y": 640,
+      "w": 440,
+      "at": "AWS launched Strands Box"
+     },
+     {
+      "id": "pol",
+      "label": "Policies",
+      "sub": "shell · egress · MCP",
+      "icon": "shield",
+      "x": 810,
+      "y": 900,
+      "w": 440,
+      "at": "policies on shell"
+     },
+     {
+      "id": "gw",
+      "label": "Egress gateway",
+      "sub": "injects secrets",
+      "icon": "key",
+      "x": 270,
+      "y": 900,
+      "w": 440,
+      "at": "Secrets are injected"
+     },
+     {
+      "id": "win",
+      "label": "Microsoft",
+      "sub": "Execution Containers",
+      "icon": "server",
+      "x": 810,
+      "y": 1170,
+      "w": 440,
+      "at": "Microsoft also made Execution Containers"
+     }
+    ],
+    "edges": [
+     {
+      "from": "agent",
+      "to": "box",
+      "at": "sandbox for AI agents+0.5"
+     },
+     {
+      "from": "box",
+      "to": "pol",
+      "at": "policies on shell+0.5"
+     },
+     {
+      "from": "pol",
+      "to": "gw",
+      "at": "Secrets are injected+0.5",
+      "tone": "good"
+     },
+     {
+      "from": "win",
+      "to": "pol",
+      "at": "for the same job",
+      "label": "same job"
+     }
+    ],
+    "pulses": [
+     {
+      "edges": [
+       2
+      ],
+      "at": "Secrets are injected+1.2",
+      "hop": 0.9,
+      "tone": "good"
+     }
+    ],
+    "marks": [
+     {
+      "id": "agent",
+      "at": "never see them",
+      "tone": "good",
+      "note": "never sees secrets"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "marker",
+   "cat": "AI SECURITY",
+   "h": "Claude Security rescans",
+   "start": "Story nine",
+   "cut": {
+    "kind": "strips"
+   },
+   "cards": [
+    {
+     "at": "began rescanning",
+     "k": "RESCANS",
+     "t": "As code changes"
+    },
+    {
+     "at": "It marks findings fixed",
+     "k": "FIX TRACKING",
+     "t": "Fixed on landing, reopened on return"
+    },
+    {
+     "at": "Each project has an editable",
+     "k": "THREAT MODEL",
+     "t": "Editable, for every project"
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "cat": "PLATFORM · CI",
+   "h": "Blacksmith hits a $1B valuation",
+   "start": "Story ten",
+   "cards": [
+    {
+     "at": "Blacksmith raised",
+     "k": "SERIES C",
+     "t": "$66M, Sequoia led"
+    },
+    {
+     "at": "reaching a one billion dollar",
+     "k": "VALUATION",
+     "t": "$1B",
+     "big": 1,
+     "circle": 1,
+     "sub": "Two months after its last round"
+    },
+    {
+     "at": "Its continuous integration revenue",
+     "k": "CI REVENUE",
+     "t": "Grew 17-fold",
+     "sub": "Agents write more code to build and test"
+    }
+   ]
+  }
+ ]
+}
