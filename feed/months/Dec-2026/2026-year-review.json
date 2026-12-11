@@ -71,7 +71,7 @@
     {
      "at": "Teams routing problem",
      "k": "TRIGGER",
-     "t": "Teams failover onto gateways shared with Exchange"
+     "t": "Teams failover onto shared gateways"
     },
     {
      "at": "nearly fourteen percent",
