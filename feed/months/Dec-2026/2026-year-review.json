@@ -1,0 +1,475 @@
+{
+ "_note": "Year-end 2026 Gazette edition (The Platform Gazette). Pages in ranking order; build with ultimate-style-kit reels/tldr/build.py --comp Gazette --data src/gazetteData.json --name platform-gazette-2026. Facts: /home/user/reports storyboard + fact-check notes.",
+ "title": "The Platform Gazette",
+ "pill": "Year-End Edition · 2026",
+ "sub": "Ten stories, and what to change on Monday",
+ "theme": "2026: The Year the Safety Nets Failed",
+ "endAt": "That's our edition",
+ "musicAt": "Thanks for listening",
+ "caption": {
+  "Twenty twenty six": "2026",
+  "twenty twenty six": "2026",
+  "twenty twenty seven": "2027",
+  "Microsoft three sixty five": "Microsoft 365",
+  "November twelfth": "November 12",
+  "twenty three hours and fifty minutes": "23h 50m",
+  "fourteen percent": "14%",
+  "eighty percent": "80%",
+  "eighty four": "84",
+  "three thousand eight hundred": "3,800",
+  "March fifth": "March 5",
+  "six hours": "6 hours",
+  "February twentieth": "February 20",
+  "eleven hundred": "1,100",
+  "four thousand three hundred and six": "4,306",
+  "twenty five percent": "25%",
+  "ingress engine x": "ingress-nginx",
+  "March twenty fourth": "March 24",
+  "ingress to gateway": "ingress2gateway",
+  "one point oh": "1.0",
+  "eight hundred": "800",
+  "Seventy nine percent": "79%",
+  "Seventy three percent": "73%",
+  "forty four percent": "44%",
+  "seventy six of seventy seven": "76 of 77",
+  "Checkmarx kicks": "Checkmarx KICS",
+  "one point three six": "1.36",
+  "one point three seven": "1.37",
+  "S E Linux": "SELinux",
+  "nine seconds": "9 seconds",
+  "Pocket O S": "PocketOS",
+  "N P M": "npm",
+  "N x": "Nx"
+ },
+ "banned": [
+  "all Teams traffic worldwide",
+  "GitHub employee token",
+  "four thousand three hundred repositories",
+  "forty three hundred",
+  "thirty hours",
+  "no usable backup",
+  "Business Insider",
+  "three hundred thirty five",
+  "a rollback is not a fix"
+ ],
+ "stories": [
+  {
+   "page": 1,
+   "rank": 1,
+   "cat": "Outage",
+   "h": "Failover Made It Bigger",
+   "deck": "A hidden bug, a shared gateway and a Teams failover took Microsoft 365 down for 23h 50m",
+   "start": "Front page. Microsoft three sixty five",
+   "plate": "m365",
+   "explain": "x-gateway",
+   "cards": [
+    {
+     "at": "lock contention bug",
+     "k": "HIDDEN",
+     "t": "Lock bug in the gateways since July"
+    },
+    {
+     "at": "Teams routing problem",
+     "k": "TRIGGER",
+     "t": "Teams failover onto gateways shared with Exchange"
+    },
+    {
+     "at": "nearly fourteen percent",
+     "k": "ALREADY OUT",
+     "t": "Nearly 14% of capacity out of service"
+    }
+   ],
+   "number": {
+    "v": "23h 50m",
+    "label": "Teams and Exchange down"
+   },
+   "monday": "Separate capacity per workload. Keep failover regional.",
+   "marks": {
+    "zoomAt": "What actually happened",
+    "askAt": "What's a gateway",
+    "answerAt": "A gateway is the front door",
+    "numberAt": "twenty three hours and fifty minutes",
+    "mondayAt": "On Monday, give each",
+    "outAt": "load test on production"
+   }
+  },
+  {
+   "page": 2,
+   "rank": 2,
+   "cat": "Supply Chain",
+   "h": "Trusted Publishing, Hijacked",
+   "deck": "84 malicious TanStack versions shipped with valid provenance",
+   "start": "Page two, supply chain",
+   "plate": "tanstack",
+   "explain": "x-oidc",
+   "cards": [
+    {
+     "at": "pull request target workflow",
+     "k": "ENTRY",
+     "t": "pull_request_target ran fork code"
+    },
+    {
+     "at": "poisoned the build cache",
+     "k": "PIVOT",
+     "t": "Build cache poisoned"
+    },
+    {
+     "at": "read its O I D C token",
+     "k": "PUBLISH",
+     "t": "OIDC token read from runner memory"
+    }
+   ],
+   "number": {
+    "v": "84",
+    "label": "malicious versions in about 6 minutes"
+   },
+   "monday": "No fork code with repo rights. No shared caches into release jobs.",
+   "marks": {
+    "zoomAt": "How",
+    "askAt": "Trusted Publishing and O I D C, in one breath",
+    "answerAt": "Instead of a stored password",
+    "numberAt": "eighty four malicious versions",
+    "mondayAt": "On Monday, never run fork code",
+    "outAt": "keep token permissions minimal"
+   }
+  },
+  {
+   "page": 3,
+   "rank": 3,
+   "cat": "AI & Practice",
+   "h": "AI Changes Now Need a Senior Signature",
+   "deck": "Reported: after a 6-hour store outage, Amazon tightens review of AI-assisted changes",
+   "start": "Page three, AI and practice",
+   "plate": "amazon",
+   "explain": "x-blast-radius",
+   "cards": [
+    {
+     "at": "Amazon blamed a code deployment",
+     "k": "OFFICIAL CAUSE",
+     "t": "\"A software code deployment\""
+    },
+    {
+     "at": "the Financial Times reported",
+     "k": "REPORTED",
+     "t": "Senior sign-off on AI-assisted changes"
+    },
+    {
+     "at": "Amazon disputes the AI link",
+     "k": "DISPUTED",
+     "t": "Amazon disputes the AI link"
+    }
+   ],
+   "number": {
+    "v": "6 hours",
+    "label": "checkout, prices and accounts down"
+   },
+   "monday": "Put checks in the pipeline as policy. Scale review to blast radius.",
+   "marks": {
+    "zoomAt": "Amazon blamed a code deployment",
+    "askAt": "What's blast radius",
+    "answerAt": "How much breaks when one change",
+    "numberAt": "nearly six hours",
+    "mondayAt": "On Monday, put the checks",
+    "outAt": "scale review to the blast radius"
+   }
+  },
+  {
+   "page": 4,
+   "rank": 4,
+   "cat": "Outage",
+   "h": "An Empty Filter Meant Everything",
+   "deck": "A Cloudflare cleanup job withdrew 25% of customer-owned IP prefixes",
+   "start": "Page four, outages",
+   "plate": "cloudflare",
+   "explain": "x-bgp-prefix",
+   "cards": [
+    {
+     "at": "pending delete and no value",
+     "k": "THE BUG",
+     "t": "pending_delete with no value = all"
+    },
+    {
+     "at": "About eleven hundred",
+     "k": "WITHDRAWN",
+     "t": "About 1,100 of 4,306 BYOIP prefixes"
+    },
+    {
+     "at": "own resilience program",
+     "k": "IRONY",
+     "t": "Part of Cloudflare's resilience program"
+    }
+   ],
+   "number": {
+    "v": "25%",
+    "label": "of BYOIP prefixes withdrawn, about 6 hours"
+   },
+   "monday": "Empty filter = nothing. Cap every destructive job.",
+   "marks": {
+    "zoomAt": "About eleven hundred",
+    "askAt": "What's a B G P prefix",
+    "answerAt": "A block of internet addresses",
+    "numberAt": "twenty five percent",
+    "mondayAt": "On Monday, make an empty filter",
+    "outAt": "matches every object"
+   }
+  },
+  {
+   "page": 5,
+   "rank": 6,
+   "cat": "Kubernetes",
+   "h": "Ingress-NGINX Is Retired",
+   "deck": "No patches since March 24. Gateway API is the way out.",
+   "start": "Page five, Kubernetes",
+   "plate": "ingress",
+   "explain": "x-ingress",
+   "cards": [
+    {
+     "at": "five days after its last security fix",
+     "k": "LAST FIX",
+     "t": "Archived 5 days after its last security fix"
+    },
+    {
+     "at": "reached one point oh",
+     "k": "WAY OUT",
+     "t": "ingress2gateway 1.0"
+    },
+    {
+     "at": "more than thirty annotations",
+     "k": "COVERAGE",
+     "t": "3 to 30+ annotations converted"
+    }
+   ],
+   "number": {
+    "v": "March 24",
+    "label": "archived, no more patches"
+   },
+   "monday": "Fund the Gateway API migration, with an owner.",
+   "marks": {
+    "zoomAt": "Remind me",
+    "askAt": "What does an ingress controller do",
+    "answerAt": "It's the front desk",
+    "numberAt": "March twenty fourth",
+    "mondayAt": "On Monday, fund the migration",
+    "outAt": "with an owner"
+   }
+  },
+  {
+   "page": 6,
+   "rank": 8,
+   "cat": "Outage",
+   "h": "Three Bugs, One Silent API",
+   "deck": "800 developers blocked. The rollback was a band-aid.",
+   "start": "Page six, outages",
+   "plate": "gke",
+   "explain": "x-half-closed",
+   "cards": [
+    {
+     "at": "Private Service Connect reordered packets",
+     "k": "LAYER 1",
+     "t": "PSC reordered packets"
+    },
+    {
+     "at": "Envoy held half closed sockets",
+     "k": "LAYER 2",
+     "t": "Envoy held half-closed sockets"
+    },
+    {
+     "at": "Linux kernel bug",
+     "k": "LAYER 3",
+     "t": "Kernel bug dropped a valid FIN"
+    }
+   ],
+   "number": {
+    "v": "800",
+    "label": "developers blocked from deploying"
+   },
+   "monday": "Track the real fix as its own ticket.",
+   "marks": {
+    "zoomAt": "Private Service Connect reordered",
+    "askAt": "Half closed socket. Explain",
+    "answerAt": "A phone call where",
+    "numberAt": "eight hundred developers",
+    "mondayAt": "On Monday, track the real fix",
+    "outAt": "several points at once"
+   }
+  },
+  {
+   "page": 7,
+   "rank": 9,
+   "cat": "AI & Practice",
+   "h": "Your Platform Is Your AI Plan",
+   "deck": "79% of mature organisations automate governance. 14% of the rest do.",
+   "start": "Page seven, AI and practice",
+   "plate": "maturity",
+   "explain": "x-golden-path",
+   "cards": [
+    {
+     "at": "Seventy three percent said",
+     "k": "AI SUCCESS",
+     "t": "73% vs 44% credit platform maturity"
+    },
+    {
+     "at": "AI amplifies the foundations",
+     "k": "DORA",
+     "t": "AI amplifies your foundations"
+    }
+   ],
+   "number": {
+    "v": "79%",
+    "label": "of mature orgs automate governance (vs 14%)"
+   },
+   "monday": "Fund golden paths before more AI seats.",
+   "marks": {
+    "zoomAt": "Perforce's platform engineering report",
+    "askAt": "What's a golden path",
+    "answerAt": "The paved road",
+    "numberAt": "Seventy nine percent",
+    "mondayAt": "On Monday, fund golden paths",
+    "outAt": "buy more AI seats"
+   }
+  },
+  {
+   "page": 8,
+   "rank": 10,
+   "cat": "Supply Chain",
+   "h": "The Scanners Were the Attack",
+   "deck": "Trivy and KICS hijacked. Tags are not versions.",
+   "start": "Page eight, supply chain",
+   "plate": "trivy",
+   "explain": "x-tag-sha",
+   "cards": [
+    {
+     "at": "In March, attackers force pushed",
+     "k": "MARCH",
+     "t": "Trivy Action tags force-pushed"
+    },
+    {
+     "at": "Checkmarx kicks images",
+     "k": "APRIL",
+     "t": "KICS images on Docker Hub replaced"
+    },
+    {
+     "at": "look alike domain",
+     "k": "EXFIL",
+     "t": "Scan results sent to a look-alike domain"
+    }
+   ],
+   "number": {
+    "v": "76 of 77",
+    "label": "trivy-action tags hijacked"
+   },
+   "monday": "Pin by SHA and digest. Purge caches, rotate secrets.",
+   "marks": {
+    "zoomAt": "In March, attackers force pushed",
+    "askAt": "Why is a tag different",
+    "answerAt": "A tag is a sticky note",
+    "numberAt": "seventy six of seventy seven",
+    "mondayAt": "On Monday, pin actions",
+    "outAt": "rotate every secret"
+   }
+  },
+  {
+   "page": 9,
+   "rank": 12,
+   "cat": "Kubernetes",
+   "h": "Kubernetes Ate Your Add-ons",
+   "deck": "1.36 and 1.37 bring mutation and scale-to-zero into core",
+   "start": "Page nine, Kubernetes",
+   "plate": "k8s",
+   "explain": "x-cluster",
+   "cards": [
+    {
+     "at": "one point three six made mutating",
+     "k": "1.36 GA",
+     "t": "MutatingAdmissionPolicy: no webhook"
+    },
+    {
+     "at": "scale to zero by default",
+     "k": "1.37 BETA",
+     "t": "HPA scale-to-zero on by default"
+    },
+    {
+     "at": "S E Linux mount",
+     "k": "WATCH OUT",
+     "t": "SELinuxMount on by default"
+    }
+   ],
+   "number": {
+    "v": "1.37",
+    "label": "scale-to-zero on by default (beta)"
+   },
+   "monday": "Retire the webhooks and add-ons core now covers.",
+   "marks": {
+    "zoomAt": "Wait, what is",
+    "askAt": "what is a node cluster",
+    "answerAt": "A group of machines, called nodes",
+    "numberAt": "one point three seven",
+    "mondayAt": "On Monday, retire the webhooks",
+    "outAt": "core now covers"
+   }
+  },
+  {
+   "page": 10,
+   "rank": 15,
+   "cat": "AI & Practice",
+   "h": "Nine Seconds to Delete Production",
+   "deck": "An AI agent on a staging task held the wrong key",
+   "start": "Page ten, AI and practice",
+   "plate": "pocketos",
+   "explain": "x-least-privilege",
+   "cards": [
+    {
+     "at": "over privileged token in an unrelated file",
+     "k": "THE KEY",
+     "t": "Over-privileged token in an unrelated file"
+    },
+    {
+     "at": "with the backups stored on it",
+     "k": "THE BACKUPS",
+     "t": "Backups lived on the same volume"
+    },
+    {
+     "at": "restored an older backup",
+     "k": "RECOVERY",
+     "t": "Older backup, then host recovery"
+    }
+   ],
+   "number": {
+    "v": "9 seconds",
+    "label": "to delete the production volume"
+   },
+   "monday": "Least-privilege identity per agent. Backups out of reach.",
+   "marks": {
+    "zoomAt": "At Pocket O S",
+    "askAt": "Least privilege for an agent",
+    "answerAt": "Its own identity, with keys",
+    "numberAt": "nine seconds",
+    "mondayAt": "On Monday, keep backups out",
+    "outAt": "trust the audit log"
+   }
+  },
+  {
+   "page": 11,
+   "kind": "editorial",
+   "cat": "Editorial",
+   "h": "Ten Monday Moves",
+   "start": "That's the paper",
+   "cards": [],
+   "items": [
+    "Separate capacity and regional failover",
+    "No fork code near release jobs",
+    "AI guardrails as policy",
+    "Empty filters mean nothing",
+    "Move off ingress-nginx",
+    "Track the real fix",
+    "Golden paths first",
+    "Pin by SHA",
+    "Retire the add-ons",
+    "Least privilege for every agent"
+   ],
+   "marks": {
+    "outAt": "That's our edition"
+   }
+  }
+ ]
+}
