@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-10T15:33:18.767Z",
+ "updated": "2026-12-11T15:33:39.513Z",
  "editions": [
+  {
+   "date": "2026-12-11",
+   "file": "days/2026-12-11.json",
+   "headline": "Apache HTTP/2 RCE patched; PAN-OS flaw exploited",
+   "counts": {
+    "tldr": 13,
+    "it": 1,
+    "devops": 6,
+    "infosec": 2
+   },
+   "total": 22,
+   "pages": 9,
+   "hash": "ad150ebbba53"
+  },
   {
    "date": "2026-12-10",
    "file": "days/2026-12-10.json",
