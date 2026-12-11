@@ -1,5 +1,5 @@
 HOST_A: Hi, I'm Alice, and this is The Platform Gazette, our year-end edition. Ten stories from twenty twenty six, and what to change on Monday.
-HOST_B: And I'm Michael. I'll ask the questions you're too busy to ask. Alice, the headline of the year?
+HOST_B: And I'm Michael. I'll jump in with a few quick questions along the way. So, Alice, what was the headline of the year?
 HOST_A: Twenty twenty six was the year the safety nets failed. Failover, cleanup scripts, security fixes, even trusted publishing caused the biggest breaks.
 HOST_A: Front page. Microsoft three sixty five, November twelfth. Teams and Exchange went down for twenty three hours and fifty minutes.
 HOST_B: What actually happened?
