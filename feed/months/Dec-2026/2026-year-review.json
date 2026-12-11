@@ -91,7 +91,8 @@
     "numberAt": "twenty three hours and fifty minutes",
     "mondayAt": "On Monday, give each",
     "outAt": "load test on production"
-   }
+   },
+   "explainSrc": "ex-x-gateway"
   },
   {
    "page": 2,
@@ -131,7 +132,8 @@
     "numberAt": "eighty four malicious versions",
     "mondayAt": "On Monday, never run fork code",
     "outAt": "keep token permissions minimal"
-   }
+   },
+   "explainSrc": "ex-x-oidc"
   },
   {
    "page": 3,
@@ -171,7 +173,8 @@
     "numberAt": "nearly six hours",
     "mondayAt": "On Monday, put the checks",
     "outAt": "scale review to the blast radius"
-   }
+   },
+   "explainSrc": "ex-x-blast-radius"
   },
   {
    "page": 4,
@@ -211,7 +214,8 @@
     "numberAt": "twenty five percent",
     "mondayAt": "On Monday, make an empty filter",
     "outAt": "matches every object"
-   }
+   },
+   "explainSrc": "ex-x-bgp-prefix"
   },
   {
    "page": 5,
@@ -251,7 +255,8 @@
     "numberAt": "March twenty fourth",
     "mondayAt": "On Monday, fund the migration",
     "outAt": "with an owner"
-   }
+   },
+   "explainSrc": "ex-x-ingress"
   },
   {
    "page": 6,
@@ -291,7 +296,8 @@
     "numberAt": "eight hundred developers",
     "mondayAt": "On Monday, track the real fix",
     "outAt": "several points at once"
-   }
+   },
+   "explainSrc": "ex-x-half-closed"
   },
   {
    "page": 7,
@@ -326,7 +332,8 @@
     "numberAt": "Seventy nine percent",
     "mondayAt": "On Monday, fund golden paths",
     "outAt": "buy more AI seats"
-   }
+   },
+   "explainSrc": "ex-x-golden-path"
   },
   {
    "page": 8,
@@ -366,7 +373,8 @@
     "numberAt": "seventy six of seventy seven",
     "mondayAt": "On Monday, pin actions",
     "outAt": "rotate every secret"
-   }
+   },
+   "explainSrc": "ex-x-tag-sha"
   },
   {
    "page": 9,
@@ -406,7 +414,8 @@
     "numberAt": "one point three seven",
     "mondayAt": "On Monday, retire the webhooks",
     "outAt": "core now covers"
-   }
+   },
+   "explainSrc": "ex-x-cluster"
   },
   {
    "page": 10,
@@ -446,7 +455,8 @@
     "numberAt": "nine seconds",
     "mondayAt": "On Monday, keep backups out",
     "outAt": "trust the audit log"
-   }
+   },
+   "explainSrc": "ex-x-least-privilege"
   },
   {
    "page": 11,
