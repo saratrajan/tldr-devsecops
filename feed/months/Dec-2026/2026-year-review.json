@@ -254,7 +254,8 @@
     "answerAt": "It's the front desk",
     "numberAt": "March twenty fourth",
     "mondayAt": "New Year's resolution: fund the migration",
-    "outAt": "with an owner"
+    "outAt": "with an owner",
+    "sceneAt": "The way out is Gateway API"
    },
    "explainSrc": "ex-x-ingress"
   },
@@ -413,7 +414,8 @@
     "answerAt": "A group of machines, called nodes",
     "numberAt": "one point three seven",
     "mondayAt": "New Year's resolution: retire the webhooks",
-    "outAt": "core now covers"
+    "outAt": "core now covers",
+    "sceneAt": "Version one point three six"
    },
    "explainSrc": "ex-x-cluster"
   },
@@ -478,7 +480,17 @@
     "Least privilege for every agent"
    ],
    "marks": {
-    "outAt": "That's our edition"
+    "outAt": "That's our edition",
+    "i0At": "Separate capacity",
+    "i1At": "No fork code",
+    "i2At": "AI guardrails",
+    "i3At": "Empty filters mean",
+    "i4At": "Move off ingress",
+    "i5At": "Track the real fix",
+    "i6At": "Golden paths first",
+    "i7At": "Pin by S H A",
+    "i8At": "Retire the add ons",
+    "i9At": "Least privilege for every"
    }
   }
  ],
