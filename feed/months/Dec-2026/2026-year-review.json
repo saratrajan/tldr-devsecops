@@ -2,7 +2,7 @@
  "_note": "Year-end 2026 Gazette edition (The Platform Gazette). Pages in ranking order; build with ultimate-style-kit reels/tldr/build.py --comp Gazette --data src/gazetteData.json --name platform-gazette-2026. Facts: /home/user/reports storyboard + fact-check notes.",
  "title": "The Platform Gazette",
  "pill": "Year-End Edition · 2026",
- "sub": "Ten stories, and what to change on Monday",
+ "sub": "Ten stories, and a New Year's resolution from each",
  "theme": "2026: The Year the Safety Nets Failed",
  "endAt": "That's our edition",
  "musicAt": "Thanks for listening",
@@ -89,7 +89,7 @@
     "askAt": "What's a gateway",
     "answerAt": "A gateway is the front door",
     "numberAt": "twenty three hours and fifty minutes",
-    "mondayAt": "On Monday, give each",
+    "mondayAt": "New Year's resolution: give each",
     "outAt": "load test on production"
    },
    "explainSrc": "ex-x-gateway"
@@ -130,7 +130,7 @@
     "askAt": "Trusted Publishing and O I D C, in one breath",
     "answerAt": "Instead of a stored password",
     "numberAt": "eighty four malicious versions",
-    "mondayAt": "On Monday, never run fork code",
+    "mondayAt": "New Year's resolution: never run fork code",
     "outAt": "keep token permissions minimal"
    },
    "explainSrc": "ex-x-oidc"
@@ -171,7 +171,7 @@
     "askAt": "What's blast radius",
     "answerAt": "How much breaks when one change",
     "numberAt": "nearly six hours",
-    "mondayAt": "On Monday, put the checks",
+    "mondayAt": "New Year's resolution: put the checks",
     "outAt": "scale review to the blast radius"
    },
    "explainSrc": "ex-x-blast-radius"
@@ -212,7 +212,7 @@
     "askAt": "What's a B G P prefix",
     "answerAt": "A block of internet addresses",
     "numberAt": "twenty five percent",
-    "mondayAt": "On Monday, make an empty filter",
+    "mondayAt": "New Year's resolution: make an empty filter",
     "outAt": "matches every object"
    },
    "explainSrc": "ex-x-bgp-prefix"
@@ -253,7 +253,7 @@
     "askAt": "What does an ingress controller do",
     "answerAt": "It's the front desk",
     "numberAt": "March twenty fourth",
-    "mondayAt": "On Monday, fund the migration",
+    "mondayAt": "New Year's resolution: fund the migration",
     "outAt": "with an owner"
    },
    "explainSrc": "ex-x-ingress"
@@ -294,7 +294,7 @@
     "askAt": "Half closed socket. Explain",
     "answerAt": "A phone call where",
     "numberAt": "eight hundred developers",
-    "mondayAt": "On Monday, track the real fix",
+    "mondayAt": "New Year's resolution: track the real fix",
     "outAt": "several points at once"
    },
    "explainSrc": "ex-x-half-closed"
@@ -330,7 +330,7 @@
     "askAt": "What's a golden path",
     "answerAt": "The paved road",
     "numberAt": "Seventy nine percent",
-    "mondayAt": "On Monday, fund golden paths",
+    "mondayAt": "New Year's resolution: fund golden paths",
     "outAt": "buy more AI seats"
    },
    "explainSrc": "ex-x-golden-path"
@@ -371,7 +371,7 @@
     "askAt": "Why is a tag different",
     "answerAt": "A tag is a sticky note",
     "numberAt": "seventy six of seventy seven",
-    "mondayAt": "On Monday, pin actions",
+    "mondayAt": "New Year's resolution: pin actions",
     "outAt": "rotate every secret"
    },
    "explainSrc": "ex-x-tag-sha"
@@ -412,7 +412,7 @@
     "askAt": "what is a node cluster",
     "answerAt": "A group of machines, called nodes",
     "numberAt": "one point three seven",
-    "mondayAt": "On Monday, retire the webhooks",
+    "mondayAt": "New Year's resolution: retire the webhooks",
     "outAt": "core now covers"
    },
    "explainSrc": "ex-x-cluster"
@@ -453,7 +453,7 @@
     "askAt": "Least privilege for an agent",
     "answerAt": "Its own identity, with keys",
     "numberAt": "nine seconds",
-    "mondayAt": "On Monday, keep backups out",
+    "mondayAt": "New Year's resolution: keep backups out",
     "outAt": "trust the audit log"
    },
    "explainSrc": "ex-x-least-privilege"
@@ -462,7 +462,7 @@
    "page": 11,
    "kind": "editorial",
    "cat": "Editorial",
-   "h": "Ten Monday Moves",
+   "h": "Ten New Year's Resolutions",
    "start": "That's the paper",
    "cards": [],
    "items": [
