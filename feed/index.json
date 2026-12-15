@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-14T15:33:18.236Z",
+ "updated": "2026-12-15T15:34:00.113Z",
  "editions": [
+  {
+   "date": "2026-12-15",
+   "file": "days/2026-12-15.json",
+   "headline": "WooCommerce flaws and Kubio attack: hidden admins",
+   "counts": {
+    "tldr": 8,
+    "it": 6,
+    "devops": 0,
+    "infosec": 7
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "81d6ec5d5a17"
+  },
   {
    "date": "2026-12-14",
    "file": "days/2026-12-14.json",
