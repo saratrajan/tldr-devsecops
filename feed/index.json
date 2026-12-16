@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-15T15:34:00.113Z",
+ "updated": "2026-12-16T15:33:33.681Z",
  "editions": [
+  {
+   "date": "2026-12-16",
+   "file": "days/2026-12-16.json",
+   "headline": "NemesIIS worm hits IIS servers via ASP.NET RCE",
+   "counts": {
+    "tldr": 9,
+    "it": 1,
+    "devops": 5,
+    "infosec": 6
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "67fb7924a2bd"
+  },
   {
    "date": "2026-12-15",
    "file": "days/2026-12-15.json",
