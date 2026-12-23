@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-16T15:33:33.681Z",
+ "updated": "2026-12-23T18:56:21.741Z",
  "editions": [
+  {
+   "date": "2026-12-23",
+   "file": "days/2026-12-23.json",
+   "headline": "Apple patches MobileBackup zero-day exploited in attacks",
+   "counts": {
+    "tldr": 9,
+    "it": 1,
+    "devops": 6,
+    "infosec": 5
+   },
+   "total": 21,
+   "pages": 8,
+   "hash": "031c9e8dc80a"
+  },
   {
    "date": "2026-12-16",
    "file": "days/2026-12-16.json",
