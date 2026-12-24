@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-23T18:56:21.741Z",
+ "updated": "2026-12-24T15:33:53.690Z",
  "editions": [
+  {
+   "date": "2026-12-24",
+   "file": "days/2026-12-24.json",
+   "headline": "Ivanti cloud ITSM offline after stolen credentials hit Microsoft 365",
+   "counts": {
+    "tldr": 15,
+    "it": 0,
+    "devops": 1,
+    "infosec": 9
+   },
+   "total": 25,
+   "pages": 9,
+   "hash": "1b0d2db456d0"
+  },
   {
    "date": "2026-12-23",
    "file": "days/2026-12-23.json",
