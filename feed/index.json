@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-25T15:33:14.822Z",
+ "updated": "2026-12-28T15:33:05.460Z",
  "editions": [
+  {
+   "date": "2026-12-28",
+   "file": "days/2026-12-28.json",
+   "headline": "Nvidia plans to become a frontier model company",
+   "counts": {
+    "tldr": 10,
+    "it": 0,
+    "devops": 0,
+    "infosec": 0
+   },
+   "total": 10,
+   "pages": 4,
+   "hash": "c24c21c1edd7"
+  },
   {
    "date": "2026-12-25",
    "file": "days/2026-12-25.json",
