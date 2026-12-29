@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-28T15:33:05.460Z",
+ "updated": "2026-12-29T15:33:08.336Z",
  "editions": [
+  {
+   "date": "2026-12-29",
+   "file": "days/2026-12-29.json",
+   "headline": "Claude Desktop shipped a device-inspection module",
+   "counts": {
+    "tldr": 10,
+    "it": 0,
+    "devops": 0,
+    "infosec": 0
+   },
+   "total": 10,
+   "pages": 4,
+   "hash": "188141ca4b7b"
+  },
   {
    "date": "2026-12-28",
    "file": "days/2026-12-28.json",
