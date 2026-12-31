@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-30T15:33:20.766Z",
+ "updated": "2026-12-31T15:33:07.421Z",
  "editions": [
+  {
+   "date": "2026-12-31",
+   "file": "days/2026-12-31.json",
+   "headline": "NSA confirms weaknesses in ECC, DSA and Diffie-Hellman",
+   "counts": {
+    "tldr": 10,
+    "it": 0,
+    "devops": 0,
+    "infosec": 0
+   },
+   "total": 10,
+   "pages": 4,
+   "hash": "d32b664476a6"
+  },
   {
    "date": "2026-12-30",
    "file": "days/2026-12-30.json",
