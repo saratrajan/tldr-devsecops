@@ -1,7 +1,21 @@
 {
  "version": 1,
- "updated": "2026-12-31T15:33:07.421Z",
+ "updated": "2027-01-01T15:33:28.835Z",
  "editions": [
+  {
+   "date": "2027-01-01",
+   "file": "days/2027-01-01.json",
+   "headline": "Hackers steal code from two Google Gemini models",
+   "counts": {
+    "tldr": 16,
+    "it": 0,
+    "devops": 0,
+    "infosec": 4
+   },
+   "total": 20,
+   "pages": 7,
+   "hash": "54225fee9966"
+  },
   {
    "date": "2026-12-31",
    "file": "days/2026-12-31.json",
